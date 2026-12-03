@@ -117,7 +117,7 @@ for (const ch of chapters) {
   const qCount = questions.filter((q) => q.chapterId === ch.id).length
   const dCount = demoMetas.filter((d) => d.chapterId === ch.id).length
   const cCount = comparisons.filter((c) => c.chapterIds.includes(ch.id)).length
-  const pptPages = { ch1: 116, ch2: 124, ch3: 107 }[ch.id] ?? '—'
+  const pptPages = { ch1: 116, ch2: 126, ch3: 108, ch4: 177, ch5: 177, ch6: 105 }[ch.id] ?? '—'
 
   push(`### ${ch.title}（${ch.id}）`)
   push()

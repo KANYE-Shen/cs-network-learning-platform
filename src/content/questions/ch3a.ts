@@ -368,16 +368,16 @@ export const ch3aQuestions: Question[] = [
     tags: ['SR', '窗口约束'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [48, 52] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [49, 53] },
     stem: [{ type: 'p', text: 'SR 协议中，序号用 k 位表示。发送窗口与接收窗口大小均为 N 时，必须满足：' }],
     options: [
-      { key: 'A', text: '$2^k \\ge 2N$', explain: '正确。收发窗口各为 N，序号空间必须覆盖两个窗口，否则接收方无法区分旧分组与新分组（PPT 第 52 页的 dilemma）。' },
+      { key: 'A', text: '$2^k \\ge 2N$', explain: '正确。收发窗口各为 N，序号空间必须覆盖两个窗口，否则接收方无法区分旧分组与新分组（PPT 第 53 页的 dilemma）。' },
       { key: 'B', text: '$2^k \\ge N + 1$', explain: '错误。这是 GBN 的约束（接收窗口为 1）。' },
       { key: 'C', text: '$2^k \\ge N$', explain: '错误。只覆盖一个窗口，接收方会把上一轮的重传误当新分组。' },
       { key: 'D', text: '$2^k \\ge N - 1$', explain: '错误。比 N 还小，必然出错。' },
     ],
     answer: ['A'],
-    analysis: [{ type: 'p', text: 'PPT 第 52 页：序号 0-3（k=2）、窗口 3（N=3）时，2^2=4 < 2×3=6，接收方无法区分"旧 0"与"新 0"，重复数据被错误交付。' }],
+    analysis: [{ type: 'p', text: 'PPT 第 53 页：序号 0-3（k=2）、窗口 3（N=3）时，2^2=4 < 2×3=6，接收方无法区分"旧 0"与"新 0"，重复数据被错误交付。' }],
   },
   {
     id: 'q3.4.7-02',
@@ -387,7 +387,7 @@ export const ch3aQuestions: Question[] = [
     tags: ['SR', '接收方行为'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [48, 50] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [49, 51] },
     stem: [{ type: 'p', text: 'SR 接收方收到窗口内乱序分组时的处理是：' }],
     options: [
       { key: 'A', text: '缓存该分组并发送 ACK(n)，等缺口补齐后按序交付', explain: '正确。SR 接收方逐个确认、缓存乱序分组；按序到达时连同缓存中连续的后续分组一起交付。' },

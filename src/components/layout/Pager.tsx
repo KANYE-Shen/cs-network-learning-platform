@@ -8,7 +8,7 @@ export default function Pager({ id }: { id: string }) {
     <nav className="no-print grid sm:grid-cols-2 gap-3 pt-2">
       {prev ? (
         <Link to={prev.path} className="card p-3.5 hover:border-brand/50 transition group">
-          <div className="text-[11px] muted mb-0.5">← 上一节</div>
+          <div className="text-xs muted mb-0.5">← 上一节</div>
           <div className="text-sm font-medium group-hover:text-brand transition leading-snug">{prev.title}</div>
         </Link>
       ) : (
@@ -16,7 +16,7 @@ export default function Pager({ id }: { id: string }) {
       )}
       {next ? (
         <Link to={next.path} className="card p-3.5 hover:border-brand/50 transition group sm:text-right">
-          <div className="text-[11px] muted mb-0.5">下一节 →</div>
+          <div className="text-xs muted mb-0.5">下一节 →</div>
           <div className="text-sm font-medium group-hover:text-brand transition leading-snug">{next.title}</div>
         </Link>
       ) : (

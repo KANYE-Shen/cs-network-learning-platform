@@ -7,12 +7,6 @@ const KIND_LABEL: Record<string, string> = {
   external: '外部资料',
 }
 
-const KIND_STYLE: Record<string, string> = {
-  ppt: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-400',
-  supplement: 'bg-sky-500/12 text-sky-700 dark:text-sky-400',
-  kaoyan: 'bg-rose-500/12 text-rose-700 dark:text-rose-400',
-  external: 'bg-violet-500/12 text-violet-700 dark:text-violet-400',
-}
 
 export default function SourceBadges({ sources }: { sources?: SourceRef[] }) {
   if (!sources || sources.length === 0) return null
@@ -26,9 +20,7 @@ export default function SourceBadges({ sources }: { sources?: SourceRef[] }) {
             : s.label ?? s.note ?? ''
         const content = (
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-              KIND_STYLE[s.kind] ?? 'chip'
-            }`}
+            className="chip"
             title={s.note ?? detail}
           >
             <span className="opacity-70">{label}</span>

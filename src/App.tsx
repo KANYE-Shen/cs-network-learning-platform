@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useGlassHighlight, useHyalite } from './components/glass/useHyalite'
+import { useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Sidebar from './components/layout/Sidebar'
 import TopBar from './components/layout/TopBar'
@@ -34,11 +35,13 @@ function BackToTop() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   useEffect(() => setShow(false), [pathname])
+  const ref = useRef<HTMLButtonElement>(null)
+  useHyalite(ref, undefined, show)
   if (!show) return null
   return (
-    <button
+    <button ref={ref}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="no-print fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full card shadow-lg flex items-center justify-center hover:text-brand transition"
+      className="no-print fixed bottom-6 right-6 z-40 w-11 h-11 glass return-top flex items-center justify-center hover:text-brand transition"
       title="返回顶部"
     >
       ↑
@@ -47,6 +50,7 @@ function BackToTop() {
 }
 
 export default function App() {
+  useGlassHighlight()
   const { theme, toggle } = useTheme()
 
   useEffect(() => {
@@ -54,12 +58,15 @@ export default function App() {
   }, [])
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex-1 min-w-0 flex flex-col">
+    <>
+      <div className="course-backdrop">
+        <div className="stage-bg app-stage" aria-hidden="true" />
+        <Sidebar />
+      </div>
+      <div className="course-content relative z-[1] min-h-screen min-w-0 flex flex-col">
         <TopBar theme={theme} onToggleTheme={toggle} />
         <ScrollManager />
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1420px] w-full mx-auto">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[960px] w-full mx-auto">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/chapter/:chapterId" element={<ChapterPage />} />
@@ -78,10 +85,10 @@ export default function App() {
         </main>
         <footer className="no-print border-t py-4 text-center text-xs muted" style={{ borderColor: 'var(--border)' }}>
           计算机网络交互式学习平台 · 内容依据哈工大威海《计算机网络：自顶向下方法》课程 PPT · 学习数据保存在本机浏览器
-          <p className="app-signature"><span>KnayeShen</span><span>Design By KanyeShen in HITwh</span></p>
+          <p className="app-signature"><span>KanyeShen</span><span>Design By KanyeShen in HITwh</span></p>
         </footer>
       </div>
       <BackToTop />
-    </div>
+    </>
   )
 }

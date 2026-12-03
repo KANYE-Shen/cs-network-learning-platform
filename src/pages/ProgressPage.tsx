@@ -71,13 +71,13 @@ export default function ProgressPage() {
                   style={{ width: `${pct}%`, background: 'var(--brand)' }}
                 />
               </div>
-              <div className="text-[11px] muted mt-2">{pct.toFixed(0)}% 已学完</div>
+              <div className="text-xs muted mt-2">{pct.toFixed(0)}% 已学完</div>
               <div className="mt-3 space-y-0.5">
                 {c.sections.map((s) => (
                   <Link
                     key={s.id}
                     to={`/chapter/${c.chapterId}`}
-                    className="flex items-center justify-between text-[11px] px-1 py-0.5 rounded hover:bg-[var(--surface-2)] transition"
+                    className="flex items-center justify-between text-xs px-1 py-0.5 rounded hover:bg-[var(--surface-2)] transition"
                   >
                     <span className="truncate muted">{s.title}</span>
                     <span className="tabular-nums shrink-0">
@@ -102,7 +102,7 @@ export default function ProgressPage() {
           <ul className="space-y-1 text-sm">
             {cov.missing.map((m) => (
               <li key={m.id} className="flex items-center gap-2">
-                <span className="chip text-[10px]">{m.id}</span>
+                <span className="chip text-xs">{m.id}</span>
                 <span className="muted">{m.title}</span>
               </li>
             ))}

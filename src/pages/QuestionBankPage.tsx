@@ -167,7 +167,7 @@ function FilterSelect({
 }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-medium muted block mb-1">{label}</span>
+      <span className="text-xs font-medium muted block mb-1">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}

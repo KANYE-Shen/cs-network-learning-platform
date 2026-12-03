@@ -1,5 +1,7 @@
+import Sidebar from '../components/layout/Sidebar'
+import { useSidebar } from '../hooks/useSidebar'
 import { describe, it, expect } from 'vitest'
-import { fireEvent, render, cleanup } from '@testing-library/react'
+import { act, fireEvent, render, cleanup } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import HomePage from '../pages/HomePage'
 import QuestionBankPage from '../pages/QuestionBankPage'
@@ -114,7 +116,7 @@ describe('页面级冒烟测试', () => {
     cleanup()
   })
 
-  it('知识点页先展示精简要点，并可展开完整讲解', async () => {
+  it('知识点页先展示精简要点，并直接展示完整讲解', async () => {
     render(
       <MemoryRouter initialEntries={['/chapter/ch1/k1.1.1']}>
         <Routes>
@@ -126,34 +128,26 @@ describe('页面级冒烟测试', () => {
     expect(document.body.textContent).toContain('快速学习')
     expect(document.body.textContent).toContain('端系统运行应用，链路承载比特')
     expect(document.querySelector('.learning-path mark')).toBeInTheDocument()
-    const toggle = Array.from(document.querySelectorAll('summary')).find((el) =>
-      el.textContent?.includes('查看完整讲解、推导与来源'),
-    )
-    expect(toggle).toBeDefined()
-    expect(toggle?.parentElement).not.toHaveAttribute('open')
-    fireEvent.click(toggle!)
-    expect(toggle?.parentElement).toHaveAttribute('open')
+    expect(document.querySelector('.full-lesson')).toBeVisible()
     expect(document.body.textContent).toContain('PPT 第 5 页给出经典的')
     cleanup()
   })
 
-  it('切换知识点后完整讲解默认收起且图示提示跟随当前页', async () => {
+  it('切换知识点后完整讲解保持展开且图示提示跟随当前页', async () => {
     render(
       <MemoryRouter initialEntries={['/chapter/ch1/k1.1.1']}>
         <Routes><Route path="/chapter/:chapterId/:knowledgeId" element={<ChapterPage />} /></Routes>
       </MemoryRouter>,
     )
     await settle(150)
-    const fullLesson = document.querySelector('.full-lesson')!
-    fireEvent.click(fullLesson.querySelector('summary')!)
-    expect(fullLesson).toHaveAttribute('open')
+    expect(document.querySelector('.full-lesson')).toBeVisible()
 
     const next = Array.from(document.querySelectorAll('a')).find((link) => link.textContent?.includes('RFC、IETF 与互联网标准'))
     expect(next).toBeDefined()
     fireEvent.click(next!)
     await settle(100)
 
-    expect(document.querySelector('.full-lesson')).not.toHaveAttribute('open')
+    expect(document.querySelector('.full-lesson')).toBeVisible()
     expect(document.querySelector('.learning-path')?.textContent).toContain('RFC')
     expect(document.querySelector('.learning-figure-context')?.textContent).toContain('协议标签')
     cleanup()
@@ -162,18 +156,17 @@ describe('页面级冒烟测试', () => {
   it('从移动端章节导航跳转后菜单收起并显示新知识点', async () => {
     render(
       <MemoryRouter initialEntries={['/chapter/ch1/k1.1.1']}>
-        <Routes><Route path="/chapter/:chapterId/:knowledgeId" element={<ChapterPage />} /></Routes>
+        <Sidebar/><Routes><Route path="/chapter/:chapterId/:knowledgeId" element={<ChapterPage />} /></Routes>
       </MemoryRouter>,
     )
     await settle(120)
-    const nav = document.querySelector('.mobile-knowledge-index')!
-    fireEvent.click(nav.querySelector('summary')!)
-    expect(nav).toHaveAttribute('open')
+    const nav = document.querySelector('.course-sidebar')!
+    act(() => useSidebar.getState().setOpen(true))
     const target = nav.querySelector<HTMLAnchorElement>('a[href="/chapter/ch1/k1.1.2"]')!
     fireEvent.click(target)
     await settle(100)
     expect(document.querySelector('h1')?.textContent).toContain('RFC、IETF 与互联网标准')
-    expect(document.querySelector('.mobile-knowledge-index')).not.toHaveAttribute('open')
+    expect(nav).not.toHaveClass('drawer-open')
     cleanup()
   })
 

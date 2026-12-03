@@ -14,7 +14,7 @@ export const ch2S23: Subsection[] = [
                 'FTP 是客户-服务器模型的文件传输协议，控制连接走 21 端口、数据连接走 20 端口（带外控制），命令为 ASCII 文本，返回码形如 331/125/425/452。',
               tags: ['FTP', '控制连接', '数据连接', '带外控制'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [60, 61, 62] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [60, 61, 62] },
                 { kind: 'external', label: 'RFC 959: File Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc959' },
               ],
               insight: {

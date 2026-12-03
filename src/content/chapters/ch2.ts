@@ -1,6 +1,6 @@
 // ============================================================
 // 第二章 应用层（Application Layer）—— 课程内容数据
-// 对应 PPT：Chapter2.pptx（124 页）
+// 对应 PPT：Chapter2(2).pptx（126 页）
 // 所有 ID 契约见 src/content/outline.ts（ch2Outline）
 // ============================================================
 import type { Chapter } from '../../types/content'
@@ -18,7 +18,7 @@ export const ch2: Chapter = {
   order: 2,
   title: '第二章 应用层',
   en: 'Application Layer',
-  pptFile: 'Chapter2.pptx',
+  pptFile: 'Chapter2(2).pptx',
   intro:
     '应用层是 OSI 参考模型与 TCP/IP 五层模型的最高层，直接面对用户，是“网络能做什么”的最终体现。' +
     '本章从应用体系结构出发，依次讲解 Web 与 HTTP、FTP、电子邮件（SMTP/POP3/IMAP）、DNS、P2P 文件分发，' +

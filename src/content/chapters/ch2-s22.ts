@@ -13,7 +13,7 @@ export const ch2S22: Subsection[] = [
                 'Web 页面由对象组成，基础对象是含引用其他对象的 HTML 文件；每个对象由 URL 唯一标识，URL 由主机名 + 路径名构成。',
               tags: ['Web', 'URL', '对象', 'HTML'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [23] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [23] },
                 { kind: 'supplement', note: '补充：URL 的完整语法见 RFC 3986' },
               ],
               insight: {
@@ -123,7 +123,7 @@ export const ch2S22: Subsection[] = [
                 'HTTP 是 Web 的应用层协议，采用客户-服务器模型并使用 TCP 端口 80；HTTP 是无状态的，服务器不保存客户端历史请求的信息。',
               tags: ['HTTP', '无状态', 'TCP', '客户-服务器'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [24, 25, 26, 27] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [24, 25, 26, 27] },
                 { kind: 'external', label: 'RFC 9110: HTTP Semantics', url: 'https://www.rfc-editor.org/rfc/rfc9110' },
                 { kind: 'external', label: 'RFC 9112: HTTP/1.1', url: 'https://www.rfc-editor.org/rfc/rfc9112' },
                 { kind: 'kaoyan', note: '王道考研：HTTP 无状态与 Cookie 的关系常考' },
@@ -321,7 +321,7 @@ export const ch2S22: Subsection[] = [
                 '非持续 HTTP 每取一个对象就新建并关闭一条 TCP 连接；持续 HTTP 在一条连接上传输多个对象，可进一步分为无流水线与有流水线两种。',
               tags: ['HTTP', '持续连接', '非持续连接', '流水线'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [28, 29, 30, 32, 33] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [28, 29, 30, 32, 33] },
               ],
               insight: {
                 why:
@@ -473,7 +473,7 @@ export const ch2S22: Subsection[] = [
                 'HTTP 响应时间 = 1 RTT 建立 TCP 连接 + 1 RTT 请求与首字节返回 + 文件传输时间，即 2RTT + 传输时间。',
               tags: ['RTT', '响应时间', 'HTTP', '计算'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [31] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [31] },
                 { kind: 'supplement', note: '补充：RTT 定义与第一章 k1.4.5 一致' },
               ],
               insight: {
@@ -618,7 +618,7 @@ export const ch2S22: Subsection[] = [
                 'HTTP 请求报文为 ASCII 人可读格式，由请求行（方法 + URL + 版本）、首部行和可选实体主体三部分组成；常用方法有 GET/POST/HEAD/PUT/DELETE/TRACE/CONNECT/OPTION。',
               tags: ['HTTP', '请求报文', '方法', '首部'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [34, 35, 36, 37, 38, 39] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [34, 35, 36, 37, 38, 39] },
                 { kind: 'external', label: 'RFC 9110: HTTP Semantics (Methods)', url: 'https://www.rfc-editor.org/rfc/rfc9110#name-methods' },
               ],
               insight: {
@@ -757,7 +757,7 @@ export const ch2S22: Subsection[] = [
                 'HTTP 响应报文由状态行（版本 + 状态码 + 短语）、首部行和实体主体组成；常见状态码有 200/301/400/404/505。',
               tags: ['HTTP', '响应报文', '状态码'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [40, 41, 42, 43] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [40, 41, 42, 43] },
                 { kind: 'external', label: 'RFC 9110: HTTP Status Code Registry', url: 'https://www.rfc-editor.org/rfc/rfc9110#name-status-codes' },
               ],
               insight: {
@@ -898,7 +898,7 @@ export const ch2S22: Subsection[] = [
                 'Cookie 由响应首部、请求首部、用户主机上的 cookie 文件、站点后端数据库四部分组成；第一方 Cookie 来自所访问站点，第三方 Cookie 来自未选择的站点，可跨站跟踪用户。',
               tags: ['Cookie', '状态', '隐私', '跟踪'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [44, 45, 46, 47, 48, 49, 50, 51] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [44, 45, 46, 47, 48, 49, 50, 51] },
                 { kind: 'supplement', note: '补充：现代浏览器对第三方 Cookie 的限制（Safari 全面拦截、Chrome 分阶段弃用、Firefox Total Cookie Protection）' },
                 { kind: 'external', label: 'RFC 6265: HTTP State Management Mechanism', url: 'https://www.rfc-editor.org/rfc/rfc6265' },
               ],
@@ -1070,7 +1070,7 @@ export const ch2S22: Subsection[] = [
                 'Web 缓存（代理服务器）由 ISP 等部署，可缩短响应时间、降低接入链路流量；缓存例题中链路利用率与平均时延的计算是本章必考计算题。',
               tags: ['Web 缓存', '代理服务器', '利用率', '时延', '计算'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [52, 53, 54, 55, 56, 57] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [52, 53, 54, 55, 56, 57] },
                 { kind: 'kaoyan', note: '王道考研：Web 缓存例题（100Kbits、15 requests/sec、1.50Mbps、2sec RTT、1.54Mbps）是经典计算题' },
               ],
               insight: {
@@ -1264,7 +1264,7 @@ export const ch2S22: Subsection[] = [
                 '条件 GET 用 If-modified-since（配合 Last-Modified）让缓存只报告对象是否被修改：未修改则服务器回 304 Not Modified，不传对象，从而省时省带宽。',
               tags: ['条件GET', '缓存', '304', 'If-Modified-Since'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [58] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [58] },
                 { kind: 'external', label: 'RFC 9110: Conditional Requests', url: 'https://www.rfc-editor.org/rfc/rfc9110#name-conditional-requests' },
               ],
               insight: {

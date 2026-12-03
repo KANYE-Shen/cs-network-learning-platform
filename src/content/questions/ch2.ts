@@ -11,7 +11,7 @@ export const ch2Questions: Question[] = [
     tags: ['应用体系结构', '端系统'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [4, 6] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [4, 6] },
     stem: [{ type: 'p', text: '网络应用运行在什么设备上？' }],
     options: [
       { key: 'A', text: '端系统（主机）', explain: 'PPT 第 6 页明确指出：应用软件只运行在端系统上，网络核心设备（路由器、交换机）不运行用户应用，也无需为应用写软件——这使应用可以快速开发与传播。' },
@@ -32,7 +32,7 @@ export const ch2Questions: Question[] = [
     tags: ['网络应用', '例子'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [4] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [4] },
     stem: [{ type: 'p', text: 'PPT 第 4 页列举的网络应用包括（多选）：' }],
     options: [
       { key: 'A', text: '电子邮件（E-mail）', explain: '正确，邮件是 PPT 列举的第一类网络应用。' },
@@ -52,7 +52,7 @@ export const ch2Questions: Question[] = [
     tags: ['C/S', 'P2P', '混合架构'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [9, 11] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [9, 11] },
     stem: [{ type: 'p', text: '关于客户-服务器架构与 P2P 架构，下列说法正确的是：' }],
     options: [
       { key: 'A', text: 'C/S 架构中服务器是 always-on 主机、使用永久 IP 地址，客户端之间不直接通信', explain: '正确。PPT 第 9 页：服务器常开、IP 永久、靠服务器农场扩展；客户端可间歇连接、可有动态 IP、彼此不直接通信。' },
@@ -71,7 +71,7 @@ export const ch2Questions: Question[] = [
     tags: ['Skype', '混合架构'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [12] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [12] },
     stem: [{ type: 'p', text: 'Skype 是混合架构的典型例子：中央服务器负责查找通话对方的 IP 地址，通话数据在客户端之间直接传输。' }],
     options: [
       { key: 'A', text: '正确', explain: '这正是 PPT 第 12 页的内容：Skype 是 voice-over-IP P2P 应用，中央服务器只用于查找远端地址，client-client 连接是直接的。' },
@@ -88,7 +88,7 @@ export const ch2Questions: Question[] = [
     tags: ['进程', '端口号', '套接字'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [13, 15] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [13, 15] },
     stem: [{ type: 'p', text: '仅凭主机唯一的 32 位 IP 地址，能否唯一标识一台主机上要通信的进程？' }],
     options: [
       { key: 'A', text: '能，IP 地址已足够', explain: '错误。一台主机上可能同时运行许多进程，IP 地址只能定位主机，不能定位进程。' },
@@ -107,7 +107,7 @@ export const ch2Questions: Question[] = [
     tags: ['应用层协议', '协议定义'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [16] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [16] },
     stem: [{ type: 'p', text: '应用层协议定义的内容包括（多选）：' }],
     options: [
       { key: 'A', text: '报文类型（如请求与响应）', explain: '正确：协议定义交换的报文类型（types of messages exchanged）。' },
@@ -127,7 +127,7 @@ export const ch2Questions: Question[] = [
     tags: ['传输服务需求', '数据完整性', '时延'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [17, 18] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [17, 18] },
     stem: [{ type: 'p', text: '根据 PPT 第 18 页的表格，下列应用与传输服务需求对应正确的是（多选）：' }],
     options: [
       { key: 'A', text: '文件传输：不能丢数据（no loss）、弹性吞吐、对时间不敏感', explain: '正确。文件传输要求 100% 可靠，吞吐弹性（有多少用多少），时延不敏感。' },
@@ -146,7 +146,7 @@ export const ch2Questions: Question[] = [
     tags: ['TCP', 'UDP', '应用-协议对应'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [21] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [21] },
     stem: [{ type: 'p', text: '根据 PPT 第 21 页，下列"应用 → 传输协议"对应正确的是（多选）：' }],
     options: [
       { key: 'A', text: '电子邮件（SMTP）→ TCP', explain: '正确。SMTP 需要可靠传输，运行在 TCP 之上。' },
@@ -167,7 +167,7 @@ export const ch2Questions: Question[] = [
     tags: ['Web', '对象', 'URL'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [23] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [23] },
     stem: [{ type: 'p', text: '一个 Web 页面通常由什么组成？' }],
     options: [
       { key: 'A', text: '一个 HTML 文件', explain: '不完整：基本 HTML 文件只是页面的一部分。' },
@@ -186,7 +186,7 @@ export const ch2Questions: Question[] = [
     tags: ['HTTP', '无状态'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [27] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [27] },
     stem: [{ type: 'p', text: 'HTTP 是无状态协议：服务器不保存任何关于客户端过去请求的信息。' }],
     options: [
       { key: 'A', text: '正确', explain: 'PPT 第 27 页明确：HTTP 是 stateless，服务器不维护客户端过去请求的信息。' },
@@ -203,7 +203,7 @@ export const ch2Questions: Question[] = [
     tags: ['HTTP', '非持续连接', '持续连接'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [28, 29, 30] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [28, 29, 30] },
     stem: [{ type: 'p', text: '关于非持续 HTTP，下列说法正确的是：' }],
     options: [
       { key: 'A', text: '每个 TCP 连接最多传输一个对象，之后连接关闭', explain: '正确。PPT 第 28 页：非持续 HTTP 每条 TCP 连接最多发送一个对象，下载 10 个图片需要 10 条连接。' },
@@ -222,7 +222,7 @@ export const ch2Questions: Question[] = [
     tags: ['HTTP', 'RTT', '响应时间'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [31] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [31] },
     stem: [
       { type: 'p', text: '用非持续 HTTP 下载一个只含基本 HTML 文件（无引用对象）的页面。已知 RTT = 100 ms，文件传输时间 = 50 ms。从客户端发起 TCP 连接到收到完整文件，共需多少毫秒？' },
     ],
@@ -267,7 +267,7 @@ export const ch2Questions: Question[] = [
     tags: ['HTTP', '请求报文', '方法'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [34, 35, 36] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [34, 35, 36] },
     stem: [{ type: 'p', text: 'HTTP 请求报文的第一行（请求行）不包含以下哪项？' }],
     options: [
       { key: 'A', text: '方法（GET/POST 等）', explain: '请求行包含方法，此项不对（题目问"不包含"）。' },
@@ -286,7 +286,7 @@ export const ch2Questions: Question[] = [
     tags: ['HTTP', '方法'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [36] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [36] },
     stem: [{ type: 'p', text: 'PPT 第 36 页列出的 HTTP 请求方法包括（多选）：' }],
     options: [
       { key: 'A', text: 'GET：请求读取由 URL 标志的信息', explain: '正确。GET 是最常用的方法。' },
@@ -306,7 +306,7 @@ export const ch2Questions: Question[] = [
     tags: ['HTTP', '状态码'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [42] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [42] },
     stem: [{ type: 'p', text: '客户端请求了一个服务器上不存在的文档，服务器应返回的状态码是：' }],
     options: [
       { key: 'A', text: '200 OK', explain: '200 表示请求成功，不适用"文档不存在"的情形。' },
@@ -325,7 +325,7 @@ export const ch2Questions: Question[] = [
     tags: ['Cookie', '隐私'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [44, 47] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [44, 47] },
     stem: [{ type: 'p', text: '关于 Cookie 机制，下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: 'Cookie 的四个组成部分：响应报文中的 Set-Cookie 首部行、请求报文中的 Cookie 首部行、浏览器管理的 cookie 文件、网站的后端数据库', explain: '正确。PPT 第 44 页列出了这四个组件。' },
@@ -344,7 +344,7 @@ export const ch2Questions: Question[] = [
     tags: ['缓存', '链路利用率'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [54, 56, 57] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [54, 56, 57] },
     stem: [
       { type: 'p', text: '机构接入链路速率 1.54 Mbps，平均对象 100 K bits，浏览器请求率 15 个/秒。安装了本地 Web 缓存后，缓存命中率为 0.4。此时接入链路的利用率约为多少？（保留两位小数）' },
     ],
@@ -368,7 +368,7 @@ export const ch2Questions: Question[] = [
     tags: ['缓存', '代理服务器'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [52, 53] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [52, 53] },
     stem: [{ type: 'p', text: '使用 Web 缓存（代理服务器）的好处包括（多选）：' }],
     options: [
       { key: 'A', text: '减少客户端请求的响应时间', explain: '正确。缓存命中时对象从本地返回，省去访问源站的时间。' },
@@ -387,7 +387,7 @@ export const ch2Questions: Question[] = [
     tags: ['条件GET', '缓存一致性'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [58] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [58] },
     stem: [{ type: 'p', text: '缓存中的对象副本可能过期。条件 GET 机制中，缓存向服务器请求时携带的首部与服务器"未修改"时的响应分别是：' }],
     options: [
       { key: 'A', text: 'If-modified-since 首部；304 Not Modified（不带对象）', explain: '正确。缓存把副本日期放进 If-modified-since，若副本仍是最新，服务器回 304 且不发送对象。' },
@@ -407,7 +407,7 @@ export const ch2Questions: Question[] = [
     tags: ['FTP', '控制连接', '数据连接'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [60, 61] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [60, 61] },
     stem: [{ type: 'p', text: '关于 FTP 的控制连接与数据连接，下列说法正确的是：' }],
     options: [
       { key: 'A', text: '控制连接使用服务器端口 21，数据连接使用服务器端口 20', explain: '正确。控制连接持久存在（认证、命令）；数据连接在每次传输文件时建立、传完即关。' },
@@ -426,7 +426,7 @@ export const ch2Questions: Question[] = [
     tags: ['FTP', '命令'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [62] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [62] },
     stem: [{ type: 'p', text: 'PPT 第 62 页列出的 FTP 命令包括（多选）：' }],
     options: [
       { key: 'A', text: 'USER username：发送用户名', explain: '正确。用于登录认证。' },
@@ -446,7 +446,7 @@ export const ch2Questions: Question[] = [
     tags: ['邮件', '三大组件'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [64, 65] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [64, 65] },
     stem: [{ type: 'p', text: '电子邮件系统的三大主要组件是（多选）：' }],
     options: [
       { key: 'A', text: '用户代理（User Agent，又称邮件阅读器）', explain: '正确。用户代理负责撰写、编辑、阅读邮件，如 Outlook。' },
@@ -465,7 +465,7 @@ export const ch2Questions: Question[] = [
     tags: ['SMTP', '三阶段'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [66, 68, 70] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [66, 68, 71] },
     stem: [{ type: 'p', text: '关于 SMTP，下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: 'SMTP 使用 TCP 在客户端与服务器之间可靠传输邮件，端口 25', explain: '正确。PPT 第 66 页：SMTP 用 TCP 可靠传输，端口 25，发送服务器到接收服务器直接传输。' },
@@ -485,7 +485,7 @@ export const ch2Questions: Question[] = [
     tags: ['MIME', '邮件格式'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [71, 72, 73, 74] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [72, 73, 74, 75] },
     stem: [{ type: 'p', text: '为什么需要 MIME（多媒体邮件扩展，RFC 2045/2056）？' }],
     options: [
       { key: 'A', text: '因为 SMTP 只能传 7 位 ASCII，无法直接传图片、音频等二进制内容', explain: '正确。MIME 在报文首部声明内容类型与编码方式（如 base64），把多媒体数据编码进 ASCII 报文。' },
@@ -504,13 +504,13 @@ export const ch2Questions: Question[] = [
     tags: ['POP3', 'IMAP'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [75, 76, 77] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [76, 77, 78] },
     stem: [{ type: 'p', text: '关于 POP3 与 IMAP，下列说法正确的是（多选）：' }],
     options: [
-      { key: 'A', text: 'POP3 的"下载并删除"模式会导致换客户端后无法重读邮件', explain: '正确。PPT 第 77 页：download-and-delete 模式下邮件被搬走，换客户端就读不到了。' },
+      { key: 'A', text: 'POP3 的"下载并删除"模式会导致换客户端后无法重读邮件', explain: '正确。PPT 第 78 页：download-and-delete 模式下邮件被搬走，换客户端就读不到了。' },
       { key: 'B', text: 'IMAP 把邮件保存在服务器上，支持文件夹组织与跨会话状态', explain: '正确。IMAP 保存文件夹名与消息 ID→文件夹的映射（跨会话状态）。' },
       { key: 'C', text: 'POP3 是跨会话有状态协议', explain: '错误。POP3 是 stateless across sessions（跨会话无状态）。' },
-      { key: 'D', text: 'Web 邮箱（Gmail、Hotmail、Yahoo! Mail）使用 HTTP 访问邮件', explain: '正确。PPT 第 75 页把 HTTP 列为第三种邮件访问协议。' },
+      { key: 'D', text: 'Web 邮箱（Gmail、Hotmail、Yahoo! Mail）使用 HTTP 访问邮件', explain: '正确。PPT 第 76 页把 HTTP 列为第三种邮件访问协议。' },
     ],
     answer: ['A', 'B', 'D'],
     analysis: [{ type: 'p', text: '对比：POP3 简单（下载为主，无服务器端文件夹），IMAP 强大（服务器端管理、多设备同步），HTTP 便捷（浏览器即客户端）。' }],
@@ -524,8 +524,8 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '分布式', '集中式缺陷'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [79] },
-    stem: [{ type: 'p', text: 'PPT 第 79 页指出，集中式的名字解析数据库不可行，原因包括（多选）：' }],
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [80] },
+    stem: [{ type: 'p', text: 'PPT 第 80 页指出，集中式的名字解析数据库不可行，原因包括（多选）：' }],
     options: [
       { key: 'A', text: '单点故障（single point of failure）', explain: '正确。中心数据库一坏，整个互联网的域名解析全部瘫痪。' },
       { key: 'B', text: '流量（traffic）太大', explain: '正确。全球所有查询汇聚到一点，任何单机/单点都无法承受。' },
@@ -562,13 +562,13 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '层次', '根服务器'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [80, 81, 82, 83] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [81, 82, 83, 84] },
     stem: [{ type: 'p', text: '关于 DNS 的层次结构，下列说法正确的是（多选）：' }],
     options: [
-      { key: 'A', text: '根名称服务器全球共 13 台（按 IP 计算），负责引导查询到顶级域服务器', explain: '正确。PPT 第 81 页：13 个根服务器（a~m），分布在不同机构；根负责给出顶级域服务器的 IP。' },
+      { key: 'A', text: '根名称服务器全球共 13 台（按 IP 计算），负责引导查询到顶级域服务器', explain: '正确。PPT 第 82 页：13 个根服务器（a~m），分布在不同机构；根负责给出顶级域服务器的 IP。' },
       { key: 'B', text: '顶级域（TLD）服务器负责 com、org、net、edu 及国家顶级域 cn、fr 等', explain: '正确。例如 Educause 负责 edu TLD。' },
       { key: 'C', text: '权威 DNS 服务器保存组织自己的主机名→IP 映射，可由组织或服务商维护', explain: '正确。权威服务器是域名解析的"最终答案"来源。' },
-      { key: 'D', text: '本地名称服务器严格属于 DNS 层次结构的一层', explain: '错误。PPT 第 84 页：本地名称服务器**并不严格属于**层次结构，它由 ISP（住宅/公司/大学）提供，充当代理。' },
+      { key: 'D', text: '本地名称服务器严格属于 DNS 层次结构的一层', explain: '错误。PPT 第 85 页：本地名称服务器**并不严格属于**层次结构，它由 ISP（住宅/公司/大学）提供，充当代理。' },
     ],
     answer: ['A', 'B', 'C'],
     analysis: [{ type: 'p', text: '层次：根（13 台，a~m）→ 顶级域（com/org/edu/国家）→ 权威（组织自己）。查询入口是"默认名称服务器"——主机上配置的首选 DNS 服务器地址（如 202.102.128.68）。' }],
@@ -581,7 +581,7 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '本地名称服务器'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [84] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [85] },
     stem: [{ type: 'p', text: '主机发起 DNS 查询时，查询首先发给谁？' }],
     options: [
       { key: 'A', text: '根服务器', explain: '错误。主机不直接问根服务器，而是先问本地名称服务器。' },
@@ -600,7 +600,7 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '迭代查询', '递归查询'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [85, 90, 91, 92] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [86, 91, 92, 93] },
     stem: [{ type: 'p', text: '在迭代查询（iterated query）模式下，解析 www.baidu.com 的过程是：' }],
     options: [
       { key: 'A', text: '本地 DNS 依次询问根、.com 顶级域、baidu.com 权威服务器，每次由被问的服务器回答"下一步去问谁"', explain: '正确。迭代查询中，被联系的服务器只回复"我不知道，但你可以去问 XX"，解析负担在请求方（本地 DNS）。' },
@@ -619,14 +619,14 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '缓存'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [92] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [93] },
     stem: [{ type: 'p', text: '拿到最终 A 记录后，Resolver 会缓存这个结果；之后再有人查询同一域名时可以直接命中缓存，无需重新逐级查询。' }],
     options: [
-      { key: 'A', text: '正确', explain: '这正是 PPT 第 92 页的结论：Resolver 缓存最终 A 记录并返回给客户端。DNS 各层（包括主机）都会缓存，TTL 决定缓存存活时间。' },
+      { key: 'A', text: '正确', explain: '这正是 PPT 第 93 页的结论：Resolver 缓存最终 A 记录并返回给客户端。DNS 各层（包括主机）都会缓存，TTL 决定缓存存活时间。' },
       { key: 'B', text: '错误', explain: '表述正确：DNS 缓存是分层设计高效运行的关键。' },
     ],
     answer: ['A'],
-    analysis: [{ type: 'p', text: '缓存使绝大多数查询在本地命中，只有少量查询真正到达根/顶级域服务器——这也是 PPT 第 96 页"本地 DNS 缓存了 TLD 服务器 IP，从而可以绕过根服务器"的原因。' }],
+    analysis: [{ type: 'p', text: '缓存使绝大多数查询在本地命中，只有少量查询真正到达根/顶级域服务器——这也是 PPT 第 97 页"本地 DNS 缓存了 TLD 服务器 IP，从而可以绕过根服务器"的原因。' }],
   },
   {
     id: 'q2.5.6-01',
@@ -636,7 +636,7 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '资源记录', 'RR'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [86, 93] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [87, 94] },
     stem: [
       { type: 'p', text: '【PPT 原题（10 分）】DNS 资源记录是一个四元组 {Name, Value, Type, TTL}。下列四种记录类型中，属于 DNS 资源记录类型的是（多选）：' },
     ],
@@ -660,7 +660,7 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '资源记录', '简答'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [86, 93] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [87, 94] },
     stem: [{ type: 'p', text: '【PPT 原题（10 分）】列举 DNS 资源记录的四种类型，并简述各自类型的含义。' }],
     referenceAnswer: [
       { type: 'p', text: 'DNS 资源记录是一个四元组 {Name, Value, Type, TTL}，四种类型为：' },
@@ -681,12 +681,12 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '报文', '标志位'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [87, 89] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [88, 90] },
     stem: [{ type: 'p', text: '关于 DNS 报文，下列说法正确的是（多选）：' }],
     options: [
-      { key: 'A', text: '查询与应答使用相同的报文格式', explain: '正确。PPT 第 89 页：DNS 的查询与应答报文格式相同。' },
+      { key: 'A', text: '查询与应答使用相同的报文格式', explain: '正确。PPT 第 90 页：DNS 的查询与应答报文格式相同。' },
       { key: 'B', text: '报文头部的 identification 字段为 16 位，应答使用与查询相同的编号', explain: '正确。标识字段用于匹配查询与应答。' },
-      { key: 'C', text: '头部 flags 字段包含"查询/应答""期望递归""递归可用""应答是否权威"等标志', explain: '正确。PPT 第 89 页列出了这些标志位。' },
+      { key: 'C', text: '头部 flags 字段包含"查询/应答""期望递归""递归可用""应答是否权威"等标志', explain: '正确。PPT 第 90 页列出了这些标志位。' },
       { key: 'D', text: 'DNS 报文使用二进制格式而非 ASCII 文本', explain: '正确。与 HTTP/SMTP 的 ASCII 命令响应不同，DNS 报文是二进制编码（域名分片编码、资源记录按字段编码）。' },
     ],
     answer: ['A', 'B', 'C', 'D'],
@@ -700,7 +700,7 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '域名注册'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [94, 95] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [95, 96] },
     stem: [
       { type: 'p', text: '【PPT 原题（10 分）】你创建了一家小公司，要让互联网用户从任何地方访问你的 Web 站点。为此需要做哪些计算机网络配置工作？（多选，选出正确的做法）' },
     ],
@@ -722,8 +722,8 @@ export const ch2Questions: Question[] = [
     tags: ['DNS', '攻击'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [96] },
-    stem: [{ type: 'p', text: 'PPT 第 96 页列出的 DNS 攻击手段包括（多选）：' }],
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [97] },
+    stem: [{ type: 'p', text: 'PPT 第 97 页列出的 DNS 攻击手段包括（多选）：' }],
     options: [
       { key: 'A', text: 'DDoS：用流量轰炸根服务器或 TLD 服务器', explain: '正确。轰炸根服务器至今未成功（本地 DNS 缓存了 TLD 服务器 IP，可绕过根）；轰炸 TLD 服务器潜在更危险。' },
       { key: 'B', text: '中间人攻击：拦截查询', explain: '正确。Man-in-middle 拦截 DNS 查询是重定向攻击的一种。' },
@@ -743,7 +743,7 @@ export const ch2Questions: Question[] = [
     tags: ['P2P', '分发时间'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [99, 100, 101, 102] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [101, 102, 103, 104] },
     stem: [
       { type: 'p', text: '服务器要把文件 F 分发给 N 个 peer。已知：每个 peer 的上传速率 u、下载速率 d（d ≥ 10u），服务器上传速率 $u_s = 10u$，且 F/u = 1 小时。忽略其它开销，C/S 方式的分发时间约为多少小时？' },
     ],
@@ -757,7 +757,7 @@ export const ch2Questions: Question[] = [
       '设 N = 100：$D_{c-s} = 100 \\times 0.1 = 10$ 小时。',
     ],
     analysis: [
-      { type: 'p', text: '对比 P2P：$D_{P2P} = \\max\\{F/u_s, F/d_{min}, NF/(u_s + \\sum u_i)\\}$。每个 peer 上传能力加入分母，N 增大时分发时间**几乎不增长**（假设每 peer 上传率相同 u，则第三项 = NF/(10u + Nu) ≈ F/u = 1 小时）——这就是 PPT 第 102 页图的含义：C/S 线性增长，P2P 基本平坦。' },
+      { type: 'p', text: '对比 P2P：$D_{P2P} = \\max\\{F/u_s, F/d_{min}, NF/(u_s + \\sum u_i)\\}$。每个 peer 上传能力加入分母，N 增大时分发时间**几乎不增长**（假设每 peer 上传率相同 u，则第三项 = NF/(10u + Nu) ≈ F/u = 1 小时）——这就是 PPT 第 104 页图的含义：C/S 线性增长，P2P 基本平坦。' },
     ],
   },
   {
@@ -768,7 +768,7 @@ export const ch2Questions: Question[] = [
     tags: ['BitTorrent', 'tit-for-tat'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [103, 104, 105, 106] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [105, 106, 107, 108] },
     stem: [{ type: 'p', text: '关于 BitTorrent，下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: '文件被划分为 256 Kbit 的分块（chunk），参与同一 torrent 的 peer 互相交换分块', explain: '正确。torrent 是交换同一文件分块的 peer 集合。' },
@@ -789,10 +789,10 @@ export const ch2Questions: Question[] = [
     tags: ['Socket', 'API'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [108, 109] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [110, 111] },
     stem: [{ type: 'p', text: '关于 Socket（套接字），下列说法正确的是：' }],
     options: [
-      { key: 'A', text: 'Socket 是应用进程与端到端传输协议之间的"门"：由应用创建使用，由操作系统控制', explain: '正确。PPT 第 109 页：socket 是应用开发者控制与应用进程之间、操作系统控制与传输协议之间的接口。' },
+      { key: 'A', text: 'Socket 是应用进程与端到端传输协议之间的"门"：由应用创建使用，由操作系统控制', explain: '正确。PPT 第 111 页：socket 是应用开发者控制与应用进程之间、操作系统控制与传输协议之间的接口。' },
       { key: 'B', text: 'Socket 运行在网络核心的路由器中', explain: '错误。Socket 只存在于端系统，网络核心设备没有传输层套接字。' },
       { key: 'C', text: 'Socket API 只能提供不可靠的数据报服务', explain: '错误。Socket API 提供两类传输服务：可靠字节流（TCP）与不可靠数据报（UDP）。' },
       { key: 'D', text: 'Socket 由操作系统自动创建，应用无法控制', explain: '错误。Socket 由应用显式创建、使用、释放。' },
@@ -808,7 +808,7 @@ export const ch2Questions: Question[] = [
     tags: ['TCP', 'Socket编程'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [110, 111, 114] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [112, 113, 116] },
     stem: [{ type: 'p', text: 'TCP 服务器如何同时服务多个客户端？' }],
     options: [
       { key: 'A', text: '监听套接字保持监听，每来一个客户端就 accept 出一个新的连接套接字，靠源端口区分客户端', explain: '正确。PPT 第 111/114 页：服务器 accept 后创建新套接字与客户端通信，源端口号用于区分不同客户端。' },
@@ -827,10 +827,10 @@ export const ch2Questions: Question[] = [
     tags: ['UDP', 'Socket编程'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [118, 119] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [120, 121] },
     stem: [{ type: 'p', text: 'UDP 编程中，客户端与服务器之间没有握手；发送方必须在每个数据报中显式附上目的 IP 与端口，服务器从收到的数据报中提取发送方的 IP 与端口用于回复。' }],
     options: [
-      { key: 'A', text: '正确', explain: 'PPT 第 118 页：UDP 无连接、无握手，发送方显式指定目的地址，服务器从收到的分组中提取源地址用于回信；数据可能乱序或丢失。' },
+      { key: 'A', text: '正确', explain: 'PPT 第 120 页：UDP 无连接、无握手，发送方显式指定目的地址，服务器从收到的分组中提取源地址用于回信；数据可能乱序或丢失。' },
       { key: 'B', text: '错误', explain: '表述与 PPT 一致，无错误。' },
     ],
     answer: ['A'],
@@ -844,7 +844,7 @@ export const ch2Questions: Question[] = [
     tags: ['Web服务器', 'HTTP'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter2', slides: [123] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter2(2)', slides: [125] },
     stem: [{ type: 'p', text: '构建一个简易 Web 服务器（处理一个 HTTP 请求）的步骤不包括：' }],
     options: [
       { key: 'A', text: '接受请求并解析请求首部', explain: '包含。accept 连接后解析 HTTP 请求。' },

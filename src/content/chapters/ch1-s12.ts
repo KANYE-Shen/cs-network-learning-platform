@@ -154,7 +154,7 @@ export const ch1S12: Subsection[] = [
                   type: 'callout',
                   tone: 'exam',
                   title: '考点提示',
-                  text: '① 两种范式的**定义**（尤其"always-on server"与"minimal use of dedicated servers"这两句原文表述）；② 例子：Web、邮件 → C/S；Skype、BitTorrent → P2P；③ 第三章 2.6 节会深入 P2P 文件分发（BitTorrent 的分块与 tit-for-tat），第二章 2.1.2 会讲混合架构。',
+                  text: '① 两种范式的**定义**（尤其"always-on server"与"minimal use of dedicated servers"这两句原文表述）；② 例子：Web、邮件 → C/S；Skype、BitTorrent → P2P；③ 第二章 2.6 节会深入 P2P 文件分发（BitTorrent 的分块与 tit-for-tat），第二章 2.1.2 会讲混合架构。',
                 },
                 {
                   type: 'callout',

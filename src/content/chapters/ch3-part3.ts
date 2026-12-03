@@ -14,7 +14,7 @@ export const ch3Part3: Subsection[] = [
           'TCP（RFC 793 等）是面向连接、全双工、点对点的可靠有序字节流协议；流量控制与拥塞控制共同决定发送窗口；字节流没有消息边界。',
         tags: ['TCP', '全双工', '字节流', 'MSS'],
         sources: [
-          { kind: 'ppt', ppt: 'Chapter3', slides: [54] },
+          { kind: 'ppt', ppt: 'Chapter3', slides: [55] },
           { kind: 'external', label: 'RFC 793', url: 'https://www.rfc-editor.org/rfc/rfc793' },
         ],
         insight: {
@@ -64,7 +64,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           'TCP 首部至少 20 字节：源/目的端口、32 位序号、32 位确认号、首部长度、6 个标志位（含 SYN/FIN/ACK）、接收窗口、校验和、紧急指针，以及可选项。',
         tags: ['TCP', '报文段', '首部'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [55] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [56] }],
         insight: {
           why: 'TCP 的每个机制（可靠、流控、连接管理）都需要在报文段里"记账"：序号与确认号管可靠性，窗口字段管流控，SYN/FIN 管连接，校验和管差错。',
           coreIdea: '一个紧凑的 20 字节首部承载全部控制信息，数据跟在首部之后。',
@@ -106,19 +106,19 @@ export const ch3Part3: Subsection[] = [
         summary:
           'TCP 按字节编号：序号是报文段中第一个数据字节的编号；确认号是期望收到的下一个字节的编号（累积确认）。乱序段如何处理，TCP 规范未作规定，由实现决定。',
         tags: ['序号', '确认号', '累积确认'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [56, 57] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [57, 58] }],
         insight: {
           why: 'TCP 是字节流：确认必须精确到字节，才能知道"哪些字节已被可靠接收"。',
           coreIdea: '序号 = 第一个数据字节编号；ACK = 期望的下一个字节编号；一次 ACK 隐含确认了之前所有字节（累积确认）。',
           mechanism:
-            'PPT 第 57 页 telnet 例子：主机 A 发「Seq=42, ACK=79, data=字母C」（A 的第 42 字节是该字母，A 期望收到 B 的第 79 字节）；B 回「Seq=79, ACK=43, data=字母C」（B 的第 79 字节是回显的字母，B 期望 A 的第 43 字节——因为 A 的 42 号字节已收到）；A 再回「Seq=43, ACK=80」（纯确认，无数据）。',
+            'PPT 第 58 页 telnet 例子：主机 A 发「Seq=42, ACK=79, data=字母C」（A 的第 42 字节是该字母，A 期望收到 B 的第 79 字节）；B 回「Seq=79, ACK=43, data=字母C」（B 的第 79 字节是回显的字母，B 期望 A 的第 43 字节——因为 A 的 42 号字节已收到）；A 再回「Seq=43, ACK=80」（纯确认，无数据）。',
           comparison:
             '累积确认：ACK=80 表示"79 及之前都收到了"，而不是"只收到 79"。乱序段（序号超前）到达时如何处理——PPT 明确回答："TCP 规范没有规定，由实现者决定"（可以缓存，也可以丢弃）。',
         },
         blocks: [
           {
             type: 'example',
-            title: '例题：telnet 回显场景（PPT 第 57 页）',
+            title: '例题：telnet 回显场景（PPT 第 58 页）',
             steps: [
               '用户敲入字符（设为字母C）：主机 A 发送 Seq=42, ACK=79, data=该字母（A 的第 42 个字节是它）；',
               '主机 B 收到后回显：发送 Seq=79, ACK=43, data=该字母（确认号 43 = 42+1，表示期望收到 A 的下一个字节 43；B 自己的序号从 79 开始）；',
@@ -155,7 +155,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           '超时定时器的取值必须随 RTT 波动自适应：EstimatedRTT 用指数加权移动平均（α=0.125）平滑样本，DevRTT（β=0.25）衡量波动，超时时间 = EstimatedRTT + 4×DevRTT。',
         tags: ['RTT', '超时', 'EWMA'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [58, 59, 60] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [59, 60, 61] }],
         insight: {
           why: '超时该设多长？太短 → 过早超时、无谓重传；太长 → 对丢包反应迟钝。RTT 本身在波动（排队时延变化），所以超时值必须**动态跟踪** RTT。',
           coreIdea: '用指数加权移动平均（EWMA）估计 RTT 的均值与波动，再加安全余量得到超时时间。',
@@ -220,7 +220,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           'TCP 在 IP 的不可靠服务之上构造可靠传输：流水线报文段 + 累积 ACK + 单一重传定时器；重传由超时或重复 ACK 触发。',
         tags: ['可靠传输', '累积ACK', '重传定时器'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [62, 63, 64, 65, 66, 67] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [63, 64, 65, 66, 67, 68] }],
         insight: {
           why: 'TCP 不能照搬 rdt3.0（停等效率太低），也不完全等于 GBN 或 SR——它是二者的混合：累积 ACK 像 GBN，但只重传一个段（快重传）又像 SR。',
           coreIdea: '管道化 + 累积 ACK + 单一定时器：定时器针对**最老的未确认段**；超时只重传那个段。',
@@ -256,21 +256,21 @@ export const ch3Part3: Subsection[] = [
           'RFC 1122/2581 规定接收方四种 ACK 生成策略：期望序号到达可延迟 500ms；有两个段待确认时立即发累积 ACK；乱序段立即发重复 ACK；缺口被填补立即 ACK。',
         tags: ['ACK', '延迟ACK', '重复ACK'],
         sources: [
-          { kind: 'ppt', ppt: 'Chapter3', slides: [68] },
+          { kind: 'ppt', ppt: 'Chapter3', slides: [69] },
           { kind: 'external', label: 'RFC 2581', url: 'https://www.rfc-editor.org/rfc/rfc2581' },
         ],
         insight: {
           why: '每个段都立即 ACK 会产生大量纯确认流量。接收方希望"少发 ACK、合并 ACK"，但乱序到达时又必须**立即**发重复 ACK——因为发送方要靠它触发快重传。',
           coreIdea: '正常情况下延迟/合并 ACK 省流量；异常情况（乱序）立即反馈帮助发送方快速恢复。',
           mechanism:
-            '四种情况（PPT 第 68 页表格）：① 期望序号的段到达、且此前都已确认 → **延迟 ACK**（最多等 500ms，希望与后续段合并）；② 期望序号的段到达、且另有一个段待确认 → **立即**发一个累积 ACK（一次确认两个）；③ 乱序段到达（高于期望序号，出现缺口）→ **立即发重复 ACK**（告知期望序号）；④ 缺口被部分或完全填补 → **立即 ACK**（只要该段从缺口下沿开始）。',
+            '四种情况（PPT 第 69 页表格）：① 期望序号的段到达、且此前都已确认 → **延迟 ACK**（最多等 500ms，希望与后续段合并）；② 期望序号的段到达、且另有一个段待确认 → **立即**发一个累积 ACK（一次确认两个）；③ 乱序段到达（高于期望序号，出现缺口）→ **立即发重复 ACK**（告知期望序号）；④ 缺口被部分或完全填补 → **立即 ACK**（只要该段从缺口下沿开始）。',
           comparison:
             '重复 ACK 不是"错误"，而是精心设计的信号：它告诉发送方"后续段已到达但某一段缺失"——快重传（k3.5.7）正是靠连续 3 个重复 ACK 触发的。',
         },
         blocks: [
           {
             type: 'table',
-            caption: 'TCP 接收方 ACK 生成策略（RFC 1122 / RFC 2581，PPT 第 68 页）',
+            caption: 'TCP 接收方 ACK 生成策略（RFC 1122 / RFC 2581，PPT 第 69 页）',
             headers: ['接收方事件', 'TCP 接收方动作'],
             rows: [
               ['期望序号的段到达，且之前所有数据都已确认', '延迟 ACK：最多等 500 ms，若没有下一个段到达则发送 ACK'],
@@ -296,12 +296,12 @@ export const ch3Part3: Subsection[] = [
         summary:
           '超时周期通常很长；快速重传利用重复 ACK 提前发现丢包：发送方收到**3 个重复 ACK**（triple duplicate ACKs）就立即重传未确认段中序号最小的段，不等超时。',
         tags: ['快速重传', '重复ACK'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [69, 70, 71] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [70, 71, 72] }],
         insight: {
           why: '超时时间往往比 RTT 长得多，等超时意味着长时间停顿。但丢包时后续段还在源源到达——它们触发的重复 ACK 就是"丢包警报"，为什么不等超时就行动？',
           coreIdea: '3 个重复 ACK = 强丢包信号：说明该 ACK 之后至少已有 3 个段到达，丢的那个段大概率真的丢了。',
           mechanism:
-            '发送方连续发送多个段，某段丢失后，接收方对每个后续到达的乱序段都回发相同的重复 ACK。发送方收到第 3 个重复 ACK 时（即"triple duplicate ACKs"），立即重传未确认段中**序号最小**的那个。算法（PPT 第 71 页）：if (y > SendBase) { SendBase = y; ... } else { dupACKcount++; if (dupACKcount == 3) resend(segment y); }',
+            '发送方连续发送多个段，某段丢失后，接收方对每个后续到达的乱序段都回发相同的重复 ACK。发送方收到第 3 个重复 ACK 时（即"triple duplicate ACKs"），立即重传未确认段中**序号最小**的那个。算法（PPT 第 72 页）：if (y > SendBase) { SendBase = y; ... } else { dupACKcount++; if (dupACKcount == 3) resend(segment y); }',
           comparison:
             '快速重传 vs 超时重传：触发条件不同（3 个重复 ACK vs 定时器超时）；速度不同（快重传接近 1 个 RTT，超时要等 TimeoutInterval）；后续动作不同（快重传后进入快恢复，cwnd 减半；超时后 cwnd 归 1，回慢启动）。',
         },
@@ -345,7 +345,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           '流量控制防止发送方淹没接收方：接收方在报文段首部通告剩余缓冲区 rwnd，发送方把在途未确认数据量限制在 rwnd 以内。',
         tags: ['流量控制', 'rwnd', '接收缓冲'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [73, 74] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [74, 75] }],
         insight: {
           why: '接收方应用可能读得慢（忙于处理、磁盘写入），而发送方可以瞬间灌满接收缓冲区。缓冲区溢出后到达的段只能丢弃——又触发无谓重传，恶性循环。',
           coreIdea: '让接收方"报数"：每发一个段就通告自己还剩多少缓冲区（rwnd），发送方据此限速。',
@@ -437,14 +437,14 @@ export const ch3Part3: Subsection[] = [
         summary:
           '三次握手：客户端发 SYN(seq=x)，服务器回 SYN+ACK(seq=y, ack=x+1)，客户端再发 ACK(ack=y+1)。双方各自确认对方在线，并同步初始序号。',
         tags: ['三次握手', 'SYN', '状态机'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [76, 78, 79] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [77, 78] }],
         insight: {
           why: '建立连接要解决两件事：① 双方确认彼此在线且愿意通信；② 同步双方的初始序号（序号是可靠传输的基础，必须防"旧数据"混入）。',
           coreIdea: '三次报文完成双向的"请求-确认"闭环，并交换双方的初始序号。',
           mechanism:
             '① 客户端：CLOSED → 发送 SYN(seq=x) → SYN SENT；② 服务器：LISTEN → 收到 SYN → 发送 SYN+ACK(seq=y, ack=x+1) → SYN RCVD；③ 客户端收到 SYN+ACK → 发送 ACK(ack=y+1) → ESTAB（该 ACK 可以携带数据）；④ 服务器收到 ACK → ESTAB。',
           comparison:
-            '对比两次握手：第三次 ACK 让客户端确认"服务器收到了我的 SYN"（即服务器证明了自己的状态是新鲜的），同时向服务器证明"客户端还活着"。SYN 消耗一个序号（x 与 y 是各自初始序号）。',
+            '对比两次握手：客户端收到 SYN+ACK 时已知道自己的 SYN 获得确认。第三次 ACK 向服务器确认客户端收到了服务器的初始序号。SYN 消耗一个序号（x 与 y 是各自初始序号）。',
         },
         blocks: [
           {
@@ -481,7 +481,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           'TCP 是全双工连接，两端各自关闭自己的发送方向：FIN → ACK → FIN → ACK 共四次（中间两次可合并）；客户端最后进入 TIME_WAIT，等待 2×MSL 后关闭。',
         tags: ['四次挥手', 'FIN', 'TIME_WAIT'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [80, 81] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [79, 80] }],
         insight: {
           why: '为什么关闭要四次而建立只要三次？因为 TCP 是**全双工**：客户端关掉自己的发送方向（FIN）后，服务器可能还有数据要发。服务器先 ACK（确认收到 FIN），等自己发完数据再发自己的 FIN——两次 FIN 不能总合并。',
           coreIdea: '每个方向独立关闭：FIN 表示"我不再发数据"，ACK 表示"我知道了"；双方各关各的。',
@@ -533,7 +533,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           '拥塞是"太多源以太快速度发送太多数据"导致的网络过载，表现为丢包与长时延；代价包括无效的重传浪费与吞吐崩溃。它与流量控制（端到端）本质不同。',
         tags: ['拥塞', '丢包', '时延'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [83, 84, 85, 86, 87, 88, 89, 90, 91, 92] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 106] }],
         insight: {
           why: '网络资源（链路带宽、路由器缓存）有限，而发送方彼此独立、无法看到全网状态。当总需求超过总供给时，拥塞必然发生。',
           coreIdea: '拥塞是**全局**问题：发送方必须合作性地限制注入网络的速率，否则人人抢发，人人遭殃。',
@@ -543,6 +543,7 @@ export const ch3Part3: Subsection[] = [
             '拥塞控制（针对网络，全局）vs 流量控制（针对接收方，端到端）。拥塞的表现：丢包（路由器缓存溢出）与长时延（路由器排队）。拥塞的代价：为已丢失分组浪费的传输资源、重传本身加剧拥塞的恶性循环。',
         },
         blocks: [
+          { type: 'callout', tone: 'warning', title: '课件辨析', text: '第 106 页附答描述的是邮件退信，无法解释本页题干中的一般网络访问性能。' },
           {
             type: 'list',
             items: [
@@ -565,7 +566,7 @@ export const ch3Part3: Subsection[] = [
             text: '高频考点：拥塞与流量控制的区别；拥塞的两种表现（丢包、长时延）；拥塞的代价（重传浪费、有效吞吐下降、恶性循环）。',
           },
         ],
-        questionIds: ['q3.6.1-01'],
+        questionIds: ['q3.6.1-01', 'q3.6.1-09'],
         related: ['k3.5.8', 'k3.6.2', 'k1.4.4'],
       },
       {
@@ -575,7 +576,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           '拥塞控制的两种大思路：端到端（发送方从丢包与时延自行推断拥塞，TCP 采用）与网络辅助（路由器给发送方显式反馈，如 DECbit、ECN、ATM ABR）。',
         tags: ['拥塞控制', '端到端', 'ECN'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [93] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [92] }],
         insight: {
           why: '互联网的设计哲学（智能在边缘、核心保持简单）决定了端到端方法成为主流；但路由器其实"看得最清楚"，所以网络辅助方法能更精确。',
           coreIdea: '端到端：没有显式反馈，从观察到的丢包与延迟**推断**拥塞；网络辅助：路由器提供反馈——单比特拥塞指示或显式速率。',
@@ -612,7 +613,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           'ATM 的 ABR（可用比特率）服务是网络辅助拥塞控制的经典案例：RM 资源管理信元携带 NI/CI 拥塞指示位与 2 字节 ER 显式速率字段，由交换机沿途修改，反馈给发送方。',
         tags: ['ATM', 'ABR', '网络辅助'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [94, 95, 96, 97] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [93, 94, 95, 96] }],
         insight: {
           why: 'ATM 面向连接、提供 QoS 保障，因此需要比 TCP 更精细的速率控制机制——由网络直接告诉发送方该发多快。',
           coreIdea: '发送方定期发送 RM（Resource Management）信元探路；沿途交换机在信元上"留言"（降低 ER、置位 CI/NI）；接收方把信元原样返回，发送方按"沿途最窄处"的速率发送。',
@@ -656,8 +657,8 @@ export const ch3Part3: Subsection[] = [
           'TCP 发送方不断"探测"可用带宽：收到 ACK 就增大速率（加法增大），发生丢包就减半（乘法减小）——AIMD 让多个连接收敛到公平共享瓶颈带宽。',
         tags: ['AIMD', '拥塞控制', '带宽探测'],
         sources: [
-          { kind: 'ppt', ppt: 'Chapter3', slides: [98, 99] },
-          { kind: 'supplement', note: 'AIMD 的收敛性（多个连接公平共享瓶颈）是拥塞控制理论的重要结论，PPT 第 99 页的锯齿图展示的就是这一过程。' },
+          { kind: 'ppt', ppt: 'Chapter3', slides: [97, 98] },
+          { kind: 'supplement', note: 'AIMD 的收敛性（多个连接公平共享瓶颈）是拥塞控制理论的重要结论，PPT 第 98 页的锯齿图展示的就是这一过程。' },
         ],
         insight: {
           why: '发送方不知道网络容量是多少，也不知道其它连接用了多少。唯一可行的策略：像"试水温"一样逐步加码，撞到拥塞（丢包）就大幅退让。',
@@ -696,7 +697,7 @@ export const ch3Part3: Subsection[] = [
           'TCP 用拥塞窗口 cwnd 限制在途数据量：慢启动阶段 cwnd 每 RTT 翻倍（指数增长），超过阈值 ssthresh 后进入拥塞避免，cwnd 每 RTT 增加 1 个 MSS（线性增长）。',
         tags: ['cwnd', 'ssthresh', '慢启动', '拥塞避免'],
         sources: [
-          { kind: 'ppt', ppt: 'Chapter3', slides: [100, 101, 102, 103] },
+          { kind: 'ppt', ppt: 'Chapter3', slides: [99, 100, 101, 102, 105] },
           { kind: 'supplement', note: '教学四状态模型是简化：真实 Linux TCP 采用 CUBIC/BBR 等更复杂的增长函数，但"慢启动 + 拥塞避免"两阶段是共有的框架。' },
         ],
         insight: {
@@ -708,6 +709,7 @@ export const ch3Part3: Subsection[] = [
             '慢启动 vs 拥塞避免（k3.7.3 对比表）：增长方式（指数 vs 线性）、目的（快速逼近 vs 精细探测）、触发（cwnd < ssthresh vs cwnd ≥ ssthresh）。',
         },
         blocks: [
+          { type: 'callout', tone: 'warning', title: '课件辨析', text: '第 105 页将拥塞窗口的调节主体写成路由器；经典 TCP 的拥塞窗口由发送端维护。' },
           {
             type: 'formula',
             latex: 'cwnd_{next} = cwnd + MSS \\quad (\\text{慢启动：每收到一个 ACK})',
@@ -734,7 +736,7 @@ export const ch3Part3: Subsection[] = [
             label: '交互演示：cwnd 随时间变化的四阶段曲线',
           },
         ],
-        questionIds: ['q3.7.2-01', 'q3.7.2-02'],
+        questionIds: ['q3.7.2-01', 'q3.7.2-02', 'q3.7.2-09'],
         demoIds: ['d3.7.2-congestion'],
         related: ['k3.7.1', 'k3.7.3', 'k3.5.8'],
       },
@@ -746,21 +748,21 @@ export const ch3Part3: Subsection[] = [
           '教学模型用 4 个状态刻画 TCP 拥塞控制：慢启动、拥塞避免、快恢复，加上超时与 3 个重复 ACK 两类丢包事件各自的转移动作。',
         tags: ['FSM', '快恢复', '超时', '重复ACK'],
         sources: [
-          { kind: 'ppt', ppt: 'Chapter3', slides: [104, 106] },
+          { kind: 'ppt', ppt: 'Chapter3', slides: [103, 107] },
           { kind: 'supplement', note: '这是教学简化的四状态模型；真实 Linux TCP 使用 CUBIC/BBR 等更复杂的增长函数与恢复策略。' },
         ],
         insight: {
           why: '同样是丢包，超时与 3 个重复 ACK 的含义不同：超时意味着网络状况可能很糟（连 ACK 都断了），要保守地重新慢启动；3 个重复 ACK 意味着只是丢了几个段（后续段还在到达），网络基本通畅，只需温和地减半。',
           coreIdea: '区分两类丢包事件：超时 → 重置到慢启动（cwnd=1）；3 个重复 ACK → 快恢复（cwnd = ssthresh + 3）。',
           mechanism:
-            'FSM 转移（PPT 第 104 页，数值已核实）：超时 → ssthresh = cwnd/2，cwnd = 1 MSS，dupACKcount = 0；3 个重复 ACK → ssthresh = cwnd/2，cwnd = ssthresh + 3 MSS，重传缺失段（快重传 + 快恢复）；拥塞避免中收到新 ACK → cwnd += MSS·(MSS/cwnd)；慢启动中收到新 ACK → cwnd += MSS；快恢复中每收到一个重复 ACK → cwnd += MSS；收到新 ACK（快恢复结束）→ cwnd = ssthresh。',
+            'FSM 转移（PPT 第 103 页，数值已核实）：超时 → ssthresh = cwnd/2，cwnd = 1 MSS，dupACKcount = 0；3 个重复 ACK → ssthresh = cwnd/2，cwnd = ssthresh + 3 MSS，重传缺失段（快重传 + 快恢复）；拥塞避免中收到新 ACK → cwnd += MSS·(MSS/cwnd)；慢启动中收到新 ACK → cwnd += MSS；快恢复中每收到一个重复 ACK → cwnd += MSS；收到新 ACK（快恢复结束）→ cwnd = ssthresh。',
           comparison:
             '超时 vs 3 重复 ACK 的对比（对比表 c3.5.4-timeouts）：超时是最后手段（ACK 都等不到），恢复慢、代价大；3 重复 ACK 是快速路径，恢复快、代价小。快恢复（Fast Recovery）与慢启动、拥塞避免并列，是教学 FSM 的第四个状态。',
         },
         blocks: [
           {
             type: 'table',
-            caption: 'TCP 拥塞控制 FSM 转移（PPT 第 104 页）',
+            caption: 'TCP 拥塞控制 FSM 转移（PPT 第 103 页）',
             headers: ['当前状态', '事件', '动作', '下一状态'],
             rows: [
               ['慢启动', '收到新 ACK', 'cwnd += MSS（每 RTT 翻倍）；dupACKcount = 0', 'cwnd ≥ ssthresh → 拥塞避免'],
@@ -794,7 +796,7 @@ export const ch3Part3: Subsection[] = [
         summary:
           'TCP 拥塞控制有多个变体：Tahoe、Reno、NewReno、SACK 等，主要区别在于对超时与重复 ACK 的响应方式（是否快恢复、恢复是否激进）。',
         tags: ['TCP Tahoe', 'TCP Reno', '拥塞控制变体'],
-        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [105] }],
+        sources: [{ kind: 'ppt', ppt: 'Chapter3', slides: [104] }],
         insight: {
           why: '不同网络环境（丢包率、RTT、带宽）需要不同的拥塞控制策略；TCP 变体是"同样的问题，不同的取舍"。',
           coreIdea: '以超时/重复 ACK 的响应策略区分各变体。',

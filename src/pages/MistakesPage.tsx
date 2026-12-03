@@ -5,7 +5,7 @@ import {
 } from '../db/studyDB'
 import { chapters, knowledgeById, questionById } from '../content/registry'
 import { ContentRenderer } from '../components/content/ContentRenderer'
-import { DIFFICULTY_LABEL, DIFFICULTY_STYLE, QUESTION_TYPE_LABEL, SOURCE_LABEL } from '../components/questions/labels'
+import { DIFFICULTY_LABEL, QUESTION_TYPE_LABEL, SOURCE_LABEL } from '../components/questions/labels'
 import { Link } from 'react-router-dom'
 
 export default function MistakesPage() {
@@ -79,7 +79,7 @@ export default function MistakesPage() {
               { label: '当前正确率', value: `${Math.round(stats.accuracy * 100)}%` },
             ].map((s) => (
               <div key={s.label} className="rounded-lg surface-2 px-3 py-2">
-                <div className="text-[10px] muted">{s.label}</div>
+                <div className="text-xs muted">{s.label}</div>
                 <div className="text-lg font-bold tabular-nums">{s.value}</div>
               </div>
             ))}
@@ -110,7 +110,6 @@ export default function MistakesPage() {
 
       {items.length === 0 ? (
         <div className="card p-10 text-center">
-          <div className="text-3xl mb-2">🎉</div>
           <p className="text-sm muted">目前没有错题。去题库练一练吧。</p>
           <Link to="/questions" className="btn-primary mt-4 inline-flex">去题库</Link>
         </div>
@@ -126,13 +125,13 @@ export default function MistakesPage() {
                 <div className="px-4 py-3.5">
                   <div className="flex flex-wrap items-center gap-1.5 mb-2">
                     <span className="chip">{QUESTION_TYPE_LABEL[question.type]}</span>
-                    <span className={`chip ${DIFFICULTY_STYLE[question.difficulty]}`}>{DIFFICULTY_LABEL[question.difficulty]}</span>
+                    <span className="chip">{DIFFICULTY_LABEL[question.difficulty]}</span>
                     <span className="chip">{SOURCE_LABEL[question.source]}</span>
                     {entry.mastered && <span className="chip bg-emerald-500/12 text-emerald-700 dark:text-emerald-400">已掌握</span>}
                     {entry.auto && <span className="chip">首次答错自动加入</span>}
                     {!entry.auto && <span className="chip">手动加入</span>}
                     {st && (
-                      <span className="text-[11px] muted ml-auto tabular-nums">
+                      <span className="text-xs muted ml-auto tabular-nums">
                         作答 {st.total} 次 · 正确率 {Math.round(st.accuracy * 100)}%
                       </span>
                     )}
@@ -143,7 +142,7 @@ export default function MistakesPage() {
                   </div>
 
                   {kInfo && (
-                    <div className="text-[11px] muted mt-1.5">
+                    <div className="text-xs muted mt-1.5">
                       知识点：
                       <Link to={`/chapter/${kInfo.chapterId}/${kInfo.id}`} className="text-brand hover:underline">
                         {kInfo.title}
@@ -174,7 +173,7 @@ export default function MistakesPage() {
                     <div className="mt-3.5 pt-3.5 border-t space-y-3" style={{ borderColor: 'var(--border)' }}>
                       {st?.firstAttempt && (
                         <div className="rounded-lg px-3 py-2 text-sm" style={{ background: 'rgba(244,63,94,0.07)' }}>
-                          <span className="font-semibold" style={{ color: '#e11d48' }}>首次错误选项：</span>
+                          <span className="font-semibold" style={{ color: 'var(--error)' }}>首次错误选项：</span>
                           <span className="ml-1">
                             {Array.isArray(st.firstAttempt.answer)
                               ? st.firstAttempt.answer.join('、') || '（未选择）'
@@ -198,7 +197,7 @@ export default function MistakesPage() {
                                 className="rounded-lg px-3 py-2 text-[0.88rem] leading-relaxed"
                                 style={{ background: isAns ? 'rgba(16,185,129,0.08)' : 'var(--surface-2)' }}
                               >
-                                <span className="font-semibold mr-1.5" style={{ color: isAns ? '#059669' : 'var(--text-muted)' }}>
+                                <span className="font-semibold mr-1.5" style={{ color: isAns ? 'var(--success)' : 'var(--text-muted)' }}>
                                   {o.key}.
                                 </span>
                                 {o.text}
@@ -252,7 +251,7 @@ export default function MistakesPage() {
                       .join(' ')
                       .slice(0, 70)}
                   </div>
-                  <div className="text-[11px] muted">{QUESTION_TYPE_LABEL[q.type]} · {q.tags.join(' / ')}</div>
+                  <div className="text-xs muted">{QUESTION_TYPE_LABEL[q.type]} · {q.tags.join(' / ')}</div>
                 </div>
                 <button onClick={() => reAddMistake(q.id)} className="btn-outline !py-1 text-xs shrink-0">
                   ↻ 重新加入

@@ -13,7 +13,7 @@ export const ch2S26: Subsection[] = [
                 '客户-服务器分发时间为 $\max\{NF/u_s,\ F/d_{min}\}$，随 N 线性增长；P2P 分发时间为 $\max\{F/u_s,\ F/d_{min},\ NF/(u_s+\sum u_i)\}$，随 N 增长但增速逐渐放缓，并趋于上界。',
               tags: ['P2P', '文件分发', '分发时间', '公式'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [99, 100, 101, 102] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [101, 102, 103, 104] },
                 { kind: 'kaoyan', note: '王道考研：P2P 与 C/S 文件分发时间公式是必考计算题' },
               ],
               insight: {
@@ -42,10 +42,10 @@ export const ch2S26: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    '**问题：把大小为 F 的文件分发给 N 个对等端（peer），需要多长时间？**（PPT 第 99 页）' +
+                    '**问题：把大小为 F 的文件分发给 N 个对等端（peer），需要多长时间？**（PPT 第 101 页）' +
                     '关键前提：**对等端的上传/下载能力是有限的资源**。',
                 },
-                { type: 'h', text: '一、客户-服务器模式（PPT 第 100 页）' },
+                { type: 'h', text: '一、客户-服务器模式（PPT 第 102 页）' },
                 {
                   type: 'p',
                   text:
@@ -79,7 +79,7 @@ export const ch2S26: Subsection[] = [
                     '实际完成时间取两者的较大者——这是典型的“并行任务取瓶颈”结构，' +
                     '与第一章的“吞吐量受限于最慢链路”思路一致。',
                 },
-                { type: 'h', text: '二、P2P 模式（PPT 第 101 页）' },
+                { type: 'h', text: '二、P2P 模式（PPT 第 103 页）' },
                 {
                   type: 'p',
                   text:
@@ -126,11 +126,11 @@ export const ch2S26: Subsection[] = [
                     '③ P2P 公式中的 $F/u_s$ 与 $F/d_{min}$ 反映了“服务器至少要发一份”“最慢客户端至少要下一份”的下界；' +
                     '④ C/S 与 P2P 的最优应用规模不同：N 小用 C/S，N 大用 P2P。',
                 },
-                { type: 'h', text: '三、例题（PPT 第 102 页）' },
+                { type: 'h', text: '三、例题（PPT 第 104 页）' },
                 {
                   type: 'p',
                   text:
-                    'PPT 第 102 页给出的条件是：**客户上传速率 $u$，$F/u$ = 1 小时，$u_s = 10u$，$d_{min} \\ge u_s$**。' +
+                    'PPT 第 104 页给出的条件是：**客户上传速率 $u$，$F/u$ = 1 小时，$u_s = 10u$，$d_{min} \\ge u_s$**。' +
                     '即：单个对等端的上传速率是 $u$，传完一份文件要 1 小时；' +
                     '服务器的上传速率是单个对等端的 10 倍；所有客户中最慢的下载速率不低于服务器上传速率。',
                 },
@@ -231,7 +231,7 @@ export const ch2S26: Subsection[] = [
                 'BitTorrent 用 tracker 交换对等端列表、文件按 256Kb 分块交换；请求分块“rarest first”，发送采用 tit-for-tat：每 10 秒重估前 4 名，每 30 秒随机乐观解阻一个对等端。',
               tags: ['BitTorrent', 'tracker', '分块', 'tit-for-tat', 'churn'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [98, 103, 104, 105, 106] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [100, 105, 106, 107, 108] },
                 { kind: 'supplement', note: '补充：torrent 文件（扩展名 .torrent）与 tracker 协议的实际实现' },
               ],
               insight: {
@@ -255,14 +255,14 @@ export const ch2S26: Subsection[] = [
                   '每 10 秒重估一次前 4 名；每 30 秒随机选一个对等端开始发送分块，' +
                   '即乐观解阻（optimistically unchoke），这个新选中的对等端可能因此进入前 4 名。',
                 comparison:
-                  '纯 P2P 架构（PPT 第 98 页）：无 always-on 服务器，任意端系统直接通信，' +
+                  '纯 P2P 架构（PPT 第 100 页）：无 always-on 服务器，任意端系统直接通信，' +
                   '对等端间歇在线且 IP 会变化；典型应用有文件分发（BitTorrent）、流媒体（KanKan）、VoIP（Skype）。' +
                   '**tit-for-tat 的博弈论意义**：它是对“对等端也上传”这种利他行为的激励相容设计——' +
                   '你对我好，我对你更好；上传速率越高，越容易进入对方的前 4 名，' +
                   '所以**高上传速率能换来更快的下载速度**（find better trading partners, get file faster）。',
               },
               blocks: [
-                { type: 'h', text: '一、纯 P2P 架构回顾（PPT 第 98 页）' },
+                { type: 'h', text: '一、纯 P2P 架构回顾（PPT 第 100 页）' },
                 {
                   type: 'list',
                   items: [
@@ -272,7 +272,7 @@ export const ch2S26: Subsection[] = [
                     '典型应用：文件分发（BitTorrent）、流媒体（KanKan）、VoIP（Skype）',
                   ],
                 },
-                { type: 'h', text: '二、BitTorrent 的三个基本概念（PPT 第 103 页）' },
+                { type: 'h', text: '二、BitTorrent 的三个基本概念（PPT 第 105 页）' },
                 {
                   type: 'table',
                   caption: 'BitTorrent 的核心概念',
@@ -286,7 +286,7 @@ export const ch2S26: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'Alice 加入 BitTorrent torrent 的过程',
-                  caption: 'PPT 第 103 页：P2P file distribution — BitTorrent',
+                  caption: 'PPT 第 105 页：P2P file distribution — BitTorrent',
                   ascii:
                     '   Alice 到达\n       │\n       ├──► 向 tracker 注册 / 请求对等端列表 ──► tracker\n       │        tracker 返回该 torrent 中的对等端列表\n       ├──► 连接其中的若干对等端（neighbors）\n       └──► 开始与 torrent 中的对等端交换文件分块\n\n   文件 = [chunk1][chunk2][chunk3] ... [chunkN]   每个 chunk = 256 Kb',
                 },
@@ -296,7 +296,7 @@ export const ch2S26: Subsection[] = [
                   title: '记忆口诀',
                   text: '**tracker 找人，torrent 是群，chunk 是块，块 256K。**',
                 },
-                { type: 'h', text: '三、对等端加入 torrent（PPT 第 104 页）' },
+                { type: 'h', text: '三、对等端加入 torrent（PPT 第 106 页）' },
                 {
                   type: 'list',
                   items: [
@@ -319,7 +319,7 @@ export const ch2S26: Subsection[] = [
                     '② **分块冗余**：多个对等端都保有同一分块。' +
                     '这正是 BitTorrent 下一节两个核心策略的由来。',
                 },
-                { type: 'h', text: '四、请求分块与发送分块（PPT 第 105 页）' },
+                { type: 'h', text: '四、请求分块与发送分块（PPT 第 108 页）' },
                 {
                   type: 'table',
                   caption: 'BitTorrent 的两个策略',
@@ -351,7 +351,7 @@ export const ch2S26: Subsection[] = [
                     '有可能发现上传速率高得多的新伙伴，从而提升自己的下载速度。' +
                     '这是经典的 **explore/exploit 权衡**。',
                 },
-                { type: 'h', text: '五、tit-for-tat 的完整闭环（PPT 第 106 页）' },
+                { type: 'h', text: '五、tit-for-tat 的完整闭环（PPT 第 108 页）' },
                 {
                   type: 'list',
                   ordered: true,
@@ -365,7 +365,7 @@ export const ch2S26: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'tit-for-tat 的互惠闭环',
-                  caption: 'PPT 第 106 页：BitTorrent — tit-for-tat',
+                  caption: 'PPT 第 108 页：BitTorrent — tit-for-tat',
                   ascii:
                     '   Alice ──乐观解阻──► Bob\n     ▲                  │\n     │                  │ Bob 成为 Alice 的前 4 名提供者\n     │                  ▼\n     └──── Alice 成为 Bob 的前 4 名提供者 ────┘\n\n   结果：上传越快 → 越容易进入对方前 4 名 → 下载越快',
                 },
@@ -378,7 +378,7 @@ export const ch2S26: Subsection[] = [
                     '后来的 **Mainline DHT**（分布式哈希表）把索引也去中心化，' +
                     '使纯 P2P 无 tracker 也能工作；' +
                     '磁力链接（magnet link）就是通过哈希值在 DHT 中找到同一文件的所有对等端。' +
-                    '本章 PPT 第 124 页的总结页也提到了 “P2P: BitTorrent, DHT”。',
+                    '本章 PPT 第 126 页的总结页也提到了 “P2P: BitTorrent, DHT”。',
                 },
                 {
                   type: 'demoRef',

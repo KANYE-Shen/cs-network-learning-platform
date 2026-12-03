@@ -5,7 +5,7 @@ import type { ChoiceQuestion, Question } from '../../types/content'
 import { db, submitAttempt, toggleFavorite, getAttemptStats } from '../../db/studyDB'
 import { ContentRenderer } from '../content/ContentRenderer'
 import SourceBadges from '../content/SourceBadges'
-import { DIFFICULTY_LABEL, DIFFICULTY_STYLE, QUESTION_TYPE_LABEL, SOURCE_LABEL, SOURCE_STYLE } from './labels'
+import { DIFFICULTY_LABEL, QUESTION_TYPE_LABEL, SOURCE_LABEL } from './labels'
 import { knowledgeById, questionById } from '../../content/registry'
 
 interface Props {
@@ -112,14 +112,14 @@ export default function QuestionCard({ question: q, practice = true, showFavorit
       <div className="px-5 pt-4 pb-3 border-b" style={{ borderColor: 'var(--border)' }}>
         <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
           <span className="chip">{QUESTION_TYPE_LABEL[q.type]}</span>
-          <span className={`chip ${DIFFICULTY_STYLE[q.difficulty]}`}>{DIFFICULTY_LABEL[q.difficulty]}</span>
-          <span className={`chip ${SOURCE_STYLE[q.source]}`}>{SOURCE_LABEL[q.source]}</span>
+          <span className="chip">{DIFFICULTY_LABEL[q.difficulty]}</span>
+          <span className="chip">{SOURCE_LABEL[q.source]}</span>
           {q.tags.map((t) => (
             <span key={t} className="chip">{t}</span>
           ))}
           <span className="ml-auto flex items-center gap-2">
             {stats && stats.total > 0 && (
-              <span className="text-[11px] muted">
+              <span className="text-xs muted">
                 作答 {stats.total} 次 · 正确率 {Math.round(stats.accuracy * 100)}%
               </span>
             )}
@@ -140,7 +140,7 @@ export default function QuestionCard({ question: q, practice = true, showFavorit
         </div>
 
         {kInfo && (
-          <div className="mt-2.5 text-[11px] muted">
+          <div className="mt-2.5 text-xs muted">
             关联知识点：
             <Link to={`/chapter/${kInfo.chapterId}/${kInfo.id}`} className="text-brand hover:underline">
               {kInfo.title}
@@ -178,7 +178,7 @@ export default function QuestionCard({ question: q, practice = true, showFavorit
                     style={st === 'idle' && !selected.includes(opt.key) ? { borderColor: 'var(--border)' } : undefined}
                   >
                     <span
-                      className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-semibold mt-0.5 ${
+                      className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-semibold mt-0.5 ${
                         st === 'correct'
                           ? 'bg-emerald-500 text-white'
                           : st === 'wrong'
@@ -203,7 +203,7 @@ export default function QuestionCard({ question: q, practice = true, showFavorit
                     >
                       <span
                         className="font-semibold mr-1.5"
-                        style={{ color: isCorrectOpt ? '#059669' : '#e11d48' }}
+                        style={{ color: isCorrectOpt ? 'var(--success)' : 'var(--error)' }}
                       >
                         {isCorrectOpt ? '✓ 正确选项' : '✕ 错误选项'}：
                       </span>
@@ -236,7 +236,7 @@ export default function QuestionCard({ question: q, practice = true, showFavorit
                 className="mt-3 rounded-lg px-3 py-2 text-sm"
                 style={{ background: correct ? 'rgba(16,185,129,0.09)' : 'rgba(244,63,94,0.07)' }}
               >
-                <span className="font-semibold" style={{ color: correct ? '#059669' : '#e11d48' }}>
+                <span className="font-semibold" style={{ color: correct ? 'var(--success)' : 'var(--error)' }}>
                   {correct ? '✓ 回答正确' : '✕ 回答错误'}
                 </span>
                 <span className="muted ml-2">
@@ -301,7 +301,7 @@ export default function QuestionCard({ question: q, practice = true, showFavorit
           {message && (
             <span
               className="text-xs"
-              style={{ color: correct ? '#059669' : '#e11d48' }}
+              style={{ color: correct ? 'var(--success)' : 'var(--error)' }}
             >
               {message}
             </span>

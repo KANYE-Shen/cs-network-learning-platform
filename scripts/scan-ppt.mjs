@@ -136,7 +136,7 @@ async function check() {
   }
 
   // 检查题目
-  const qFiles = ['ch1.ts', 'ch2.ts', 'ch3a.ts', 'ch3b.ts']
+  const qFiles = ['ch1.ts', 'ch2.ts', 'ch3a.ts', 'ch3b.ts', 'network.ts']
   let allIds = []
   for (const qf of qFiles) {
     const fp = join(ROOT, 'src', 'content', 'questions', qf)

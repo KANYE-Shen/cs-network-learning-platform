@@ -13,7 +13,7 @@ export const ch2S24: Subsection[] = [
                 '电子邮件系统由用户代理、邮件服务器、SMTP 三个组件构成：用户代理负责收发，邮件服务器含邮箱与消息队列，SMTP 负责投递（UA 提交与服务器间传送）。',
               tags: ['电子邮件', '用户代理', '邮件服务器', 'SMTP'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [64, 65, 66, 67] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [64, 65, 66, 67] },
               ],
               insight: {
                 why:
@@ -162,7 +162,7 @@ export const ch2S24: Subsection[] = [
                 'SMTP 使用持久 TCP 连接、端口 25，分握手/传输/关闭三阶段，命令为 ASCII 文本、响应为状态码+短语；与 HTTP 相比 SMTP 是 push 模型且可在一个报文中发送多个对象。',
               tags: ['SMTP', 'push', 'pull', '持久连接'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [68, 69, 70] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [68, 69, 70, 71] },
                 { kind: 'external', label: 'RFC 5321: Simple Mail Transfer Protocol', url: 'https://www.rfc-editor.org/rfc/rfc5321' },
               ],
               insight: {
@@ -175,7 +175,7 @@ export const ch2S24: Subsection[] = [
                   'SMTP 使用持久连接（persistent connection）；' +
                   '要求消息（首部与正文）必须是 7 位 ASCII；' +
                   '服务器用 CRLF.CRLF 判断消息结束。' +
-                  '与 HTTP 的核心对比（PPT 第 70 页）：' +
+                  '与 HTTP 的核心对比（PPT 第 71 页）：' +
                   '**HTTP 是 pull，SMTP 是 push**；' +
                   '两者都有 ASCII 命令/响应交互与状态码；' +
                   'HTTP 中每个对象封装在各自的响应报文中，SMTP 中多个对象可放在一个 multipart 报文中。',
@@ -256,7 +256,7 @@ export const ch2S24: Subsection[] = [
                     '在公网服务器上用明文 SMTP 伪造发件人可能导致你的邮件被拒收或触发滥用检测。' +
                     '课程实验请使用课程提供的实验服务器。',
                 },
-                { type: 'h', text: '三、SMTP 的收尾与 HTTP 对比（PPT 第 70 页）' },
+                { type: 'h', text: '三、SMTP 的收尾与 HTTP 对比（PPT 第 71 页）' },
                 {
                   type: 'list',
                   items: [
@@ -267,7 +267,7 @@ export const ch2S24: Subsection[] = [
                 },
                 {
                   type: 'table',
-                  caption: 'SMTP 与 HTTP 的对比（PPT 第 70 页）',
+                  caption: 'SMTP 与 HTTP 的对比（PPT 第 71 页）',
                   headers: ['对比维度', 'HTTP', 'SMTP'],
                   rows: [
                     ['交互模型', '**pull（拉）**', '**push（推）**'],
@@ -301,7 +301,7 @@ export const ch2S24: Subsection[] = [
                   text:
                     'PPT 第 66 页写的是 **SMTP [RFC 2821]**（2001），它取代了更早的 RFC 821（1982）。' +
                     '现行标准仍是 RFC 5321（2008），主要修订了国际化支持（EAI/SMTPUTF8）并与 RFC 5322 对齐；' +
-                    'RFC 5322 取代了 RFC 822（PPT 第 71 页引用的报文格式标准）。' +
+                    'RFC 5322 取代了 RFC 822（PPT 第 72 页引用的报文格式标准）。' +
                     '答题时按现行 RFC 写，并说明历史沿革即可。',
                 },
                 {
@@ -315,7 +315,7 @@ export const ch2S24: Subsection[] = [
                   label: '相关：电子邮件三大组件',
                 },
               ],
-              questionIds: [],
+              questionIds: ['q2.4.2-09'],
               demoIds: [],
               related: ['k2.4.1', 'k2.4.3', 'k2.2.6'],
             },
@@ -327,7 +327,7 @@ export const ch2S24: Subsection[] = [
                 'RFC 822 定义邮件消息格式（首部行 + 空行 + 正文）；MIME（RFC 2045/2046）通过 Content-Type 等扩展首部支持多媒体，含 text/image/audio/video/application 与 multipart 类型。',
               tags: ['RFC 822', 'MIME', 'Content-Type', 'multipart'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [71, 72, 73, 74] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [72, 73, 74, 75] },
                 { kind: 'external', label: 'RFC 5322: Internet Message Format', url: 'https://www.rfc-editor.org/rfc/rfc5322' },
                 { kind: 'external', label: 'RFC 2045: MIME Part One', url: 'https://www.rfc-editor.org/rfc/rfc2045' },
               ],
@@ -343,7 +343,7 @@ export const ch2S24: Subsection[] = [
                   '与 SMTP 命令不同（SMTP 命令是 MAIL FROM、RCPT TO、DATA 等）。' +
                   '**MIME**（Multimedia Mail Extension，多媒体邮件扩展，RFC 2045、2046）在消息首部增加额外的行来声明 MIME 内容类型。',
                 mechanism:
-                  'MIME 的三个关键首部（PPT 第 72 页）：' +
+                  'MIME 的三个关键首部（PPT 第 73 页）：' +
                   'MIME-Version（MIME 版本）、Content-Transfer-Encoding（数据编码方法，如 base64、quoted-printable）、' +
                   'Content-Type（type/subtype; parameters，如 image/jpeg、multipart/mixed; boundary=98766789）。' +
                   '**接收方先看 Content-Type 判断如何处理，再按 Content-Transfer-Encoding 解码。**',
@@ -352,14 +352,14 @@ export const ch2S24: Subsection[] = [
                   '每部分有自己的 Content-Type 与 Content-Transfer-Encoding，' +
                   '用 `--boundary` 分隔、以 `--boundary--` 结束。' +
                   '这正是“多个对象放在一个 multipart 报文中”在邮件里的具体形态，' +
-                  '也是 PPT 第 70 页 SMTP 特点的落地。',
+                  '也是 PPT 第 71 页 SMTP 特点的落地。',
               },
               blocks: [
-                { type: 'h', text: '一、RFC 822 邮件消息格式（PPT 第 71 页）' },
+                { type: 'h', text: '一、RFC 822 邮件消息格式（PPT 第 72 页）' },
                 {
                   type: 'figure',
                   alt: 'RFC 822 邮件消息格式：首部 + 空行 + 正文',
-                  caption: 'PPT 第 71 页：Mail message format',
+                  caption: 'PPT 第 72 页：Mail message format',
                   ascii:
                     '┌───────────────────────────────────────────────┐\n│ 首部 header（若干首部行）                        │\n│   To: bob@hamburger.edu                         │\n│   From: alice@crepes.fr                         │\n│   Subject: Do you like ketchup?                 │\n│   ...                                            │\n├───────────────────────────────────────────────┤\n│ (空行 blank line —— 分隔首部与正文)               │\n├───────────────────────────────────────────────┤\n│ 正文 body（纯 ASCII 字符）                        │\n│   Do you like ketchup?                          │\n│   How about pickles?                            │\n└───────────────────────────────────────────────┘',
                 },
@@ -389,7 +389,7 @@ export const ch2S24: Subsection[] = [
                     '类比：RFC 822 像信封上固定格式的收件人、寄件人、主题栏；MIME 则像在信里附一张“说明书”，告诉收件人里面装的是图片还是文件、怎样解码。' +
                     '边界：信封与说明书是两件东西，而 MIME 首部与正文都在同一条 7 位 ASCII 消息里。',
                 },
-                { type: 'h', text: '二、MIME 扩展（PPT 第 72 页）' },
+                { type: 'h', text: '二、MIME 扩展（PPT 第 73 页）' },
                 {
                   type: 'p',
                   text:
@@ -399,14 +399,14 @@ export const ch2S24: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'MIME 邮件示例：MIME-Version、Content-Transfer-Encoding、Content-Type',
-                  caption: 'PPT 第 72 页：Message format — multimedia extensions',
+                  caption: 'PPT 第 73 页：Message format — multimedia extensions',
                   ascii:
                     'From: alice@crepes.fr\nTo: bob@hamburger.edu\nSubject: Picture of yummy crepe.\nMIME-Version: 1.0\nContent-Transfer-Encoding: base64\nContent-Type: image/jpeg\nbase64 encoded data .....\n.......................\n......base64 encoded data',
                 },
                 {
                   type: 'table',
                   caption: 'MIME 的三个关键首部',
-                  headers: ['首部', '作用', 'PPT 第 72 页示例'],
+                  headers: ['首部', '作用', 'PPT 第 73 页示例'],
                   rows: [
                     ['MIME-Version', '声明 MIME 版本', 'MIME-Version: 1.0'],
                     ['Content-Transfer-Encoding', '声明**编码数据的方法**', 'base64'],
@@ -418,13 +418,13 @@ export const ch2S24: Subsection[] = [
                   tone: 'note',
                   title: '关于 RFC 编号：PPT 的 2056 应为 2046',
                   text:
-                    'PPT 第 72 页写的是 “MIME: multimedia mail extension, RFC 2045, 2056”。' +
+                    'PPT 第 73 页写的是 “MIME: multimedia mail extension, RFC 2045, 2056”。' +
                     '正确应为 **RFC 2045**（MIME Part One：格式与基本类型）与 **RFC 2046**（MIME Part Two：多部分媒体类型）。' +
                     'RFC 2056 并不存在与 MIME 相关的正式标准（MIME 相关标准还有 RFC 2047 编码非 ASCII 头、' +
                     'RFC 2048 媒体类型注册表、RFC 2049 MIME 格式总览）。' +
                     '同时 RFC 822 已被 RFC 5322 取代。',
                 },
-                { type: 'h', text: '三、MIME 的 Content-Type 类型（PPT 第 73 页）' },
+                { type: 'h', text: '三、MIME 的 Content-Type 类型（PPT 第 74 页）' },
                 {
                   type: 'table',
                   caption: 'Content-Type: type/subtype; parameters',
@@ -446,7 +446,7 @@ export const ch2S24: Subsection[] = [
                     '特别地，`application/octet-stream` 表示“二进制流，阅读器不认识”，' +
                     '几乎所有“作为附件发来的任意文件”都会用这个类型。',
                 },
-                { type: 'h', text: '四、Multipart 类型（PPT 第 74 页）' },
+                { type: 'h', text: '四、Multipart 类型（PPT 第 75 页）' },
                 {
                   type: 'p',
                   text:
@@ -457,7 +457,7 @@ export const ch2S24: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'multipart/mixed 邮件示例',
-                  caption: 'PPT 第 74 页：Multipart Type',
+                  caption: 'PPT 第 75 页：Multipart Type',
                   ascii:
                     'From: alice@crepes.fr\nTo: bob@hamburger.edu\nSubject: Picture of yummy crepe.\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=98766789\n--98766789\nContent-Transfer-Encoding: quoted-printable\nContent-Type: text/plain\n\nDear Bob,\nPlease find a picture of a crepe.\n--98766789\nContent-Transfer-Encoding: base64\nContent-Type: image/jpeg\n\nbase64 encoded data .....\n.......................\n......base64 encoded data\n--98766789--',
                 },
@@ -475,7 +475,7 @@ export const ch2S24: Subsection[] = [
                   tone: 'why',
                   title: '这正是“一个报文里多个对象”的含义',
                   text:
-                    'PPT 第 70 页说“SMTP: multiple objects sent in multipart msg”，' +
+                    'PPT 第 71 页说“SMTP: multiple objects sent in multipart msg”，' +
                     '而 HTTP 是“each object encapsulated in its own response msg”。' +
                     '**multipart 是把“邮件正文 + 附件”打包进一封邮件的机制**，' +
                     '也是把图片、视频等二进制塞进 7 位 ASCII 通道的桥梁。',
@@ -517,7 +517,7 @@ export const ch2S24: Subsection[] = [
                 'SMTP 负责投递与存储到收件人服务器，POP3（RFC 1939）负责授权与下载且跨会话无状态，IMAP（RFC 1730）把所有邮件留在服务器上并支持文件夹管理与跨会话状态。',
               tags: ['POP3', 'IMAP', '邮件访问协议', 'download-and-delete'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [75, 76, 77] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [76, 77, 78] },
                 { kind: 'external', label: 'RFC 1939: POP3', url: 'https://www.rfc-editor.org/rfc/rfc1939' },
                 { kind: 'external', label: 'RFC 9051: IMAP4rev2（现行 IMAP 标准）', url: 'https://www.rfc-editor.org/rfc/rfc9051' },
               ],
@@ -544,7 +544,7 @@ export const ch2S24: Subsection[] = [
                   '并跨会话保存用户状态（文件夹名、消息 ID 与文件夹的映射关系）。',
               },
               blocks: [
-                { type: 'h', text: '一、邮件访问协议的定位（PPT 第 75 页）' },
+                { type: 'h', text: '一、邮件访问协议的定位（PPT 第 76 页）' },
                 {
                   type: 'table',
                   caption: '邮件系统中的两类协议',
@@ -563,11 +563,11 @@ export const ch2S24: Subsection[] = [
                   text:
                     '**SMTP = 送到服务器；POP3/IMAP = 从服务器取。**' +
                     '完整链路是：UA →（SMTP 或 HTTP）→ 本地邮件服务器 →（SMTP）→ 远端邮件服务器 →（POP3/IMAP）→ 收件人 UA。' +
-                    '另外注意 PPT 第 75 页写的 IMAP 是 RFC 1730，那是 1994 年的初版；' +
+                    '另外注意 PPT 第 76 页写的 IMAP 是 RFC 1730，那是 1994 年的初版；' +
                     '现行标准是 RFC 3501（IMAP4rev1）与 RFC 9051（IMAP4rev2），' +
                     '主要扩展了 UTF-8、条件存储、IDLE 等能力。',
                 },
-                { type: 'h', text: '二、POP3 协议细节（PPT 第 76 页）' },
+                { type: 'h', text: '二、POP3 协议细节（PPT 第 77 页）' },
                 {
                   type: 'table',
                   caption: 'POP3 两个阶段',
@@ -580,7 +580,7 @@ export const ch2S24: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'POP3 会话示例：授权阶段 + 事务阶段',
-                  caption: 'PPT 第 76 页：POP3 protocol',
+                  caption: 'PPT 第 77 页：POP3 protocol',
                   ascii:
                     'S: +OK POP3 server ready\nC: user bob\nS: +OK\nC: pass hungry\nS: +OK user successfully logged on\nC: list\nS: 1 498\nS: 2 912\nS: .\nC: retr 1\nS: <message 1 contents>\nS: .\nC: dele 1\nC: retr 2\nS: <message 1 contents>\nS: .\nC: dele 2\nC: quit\nS: +OK POP3 server signing off',
                 },
@@ -593,7 +593,7 @@ export const ch2S24: Subsection[] = [
                     '`list` 返回的 `1 498` 表示“第 1 封消息，498 字节长”。' +
                     '响应以 `+OK` 表示成功、`-ERR` 表示失败；多行内容以单独一行的 `.` 结束（与 SMTP 的 DATA 结束方式一致）。',
                 },
-                { type: 'h', text: '三、download-and-delete vs download-and-keep（PPT 第 77 页）' },
+                { type: 'h', text: '三、download-and-delete vs download-and-keep（PPT 第 78 页）' },
                 {
                   type: 'table',
                   caption: 'POP3 的两种取回模式',
@@ -606,11 +606,11 @@ export const ch2S24: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    'PPT 第 77 页指出：**POP3 跨会话是无状态的**（stateless across sessions）。' +
+                    'PPT 第 78 页指出：**POP3 跨会话是无状态的**（stateless across sessions）。' +
                     '每次会话都要重新授权，服务器不记得上次取到了哪里，也不保存已读位置、文件夹结构等用户状态。' +
                     '但会话内服务器仍要记住本次已删除的邮件编号，以便多行同步。',
                 },
-                { type: 'h', text: '四、IMAP（PPT 第 77 页）' },
+                { type: 'h', text: '四、IMAP（PPT 第 78 页）' },
                 {
                   type: 'list',
                   items: [

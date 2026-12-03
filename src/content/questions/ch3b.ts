@@ -11,7 +11,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['TCP', '特性'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [54] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [55] },
     stem: [{ type: 'p', text: 'TCP 的特性包括（多选）：' }],
     options: [
       { key: 'A', text: '点对点（一个发送方、一个接收方）', explain: '正确。TCP 不支持多播/广播。' },
@@ -31,7 +31,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['TCP', '首部'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [55] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [56] },
     stem: [{ type: 'p', text: 'TCP 首部中的标志位包括（多选）：' }],
     options: [
       { key: 'A', text: 'SYN（同步序号，用于建立连接）', explain: '正确。SYN 消耗一个序号。' },
@@ -51,7 +51,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['序号', '确认号'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [56, 57] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [57, 58] },
     stem: [{ type: 'p', text: 'TCP 报文段的序号字段的含义是：' }],
     options: [
       { key: 'A', text: '本报文段在整个数据流中的编号', explain: '错误。序号是**字节**编号，不是报文段编号。' },
@@ -70,7 +70,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['确认号', '累积确认'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [56, 57] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [57, 58] },
     stem: [
       { type: 'p', text: '主机 A 向主机 B 发送了「Seq=42, ACK=79, data=字母C」（长度 1 字节），B 正确收到。B 随后回复的报文段中，确认号应为：' },
     ],
@@ -81,7 +81,7 @@ export const ch3bQuestions: Question[] = [
       { key: 'D', text: '80', explain: '错误。80 是 A 确认 B 的回显数据后才会出现的确认号（79+1），不是此刻 B 对 A 的确认。' },
     ],
     answer: ['B'],
-    analysis: [{ type: 'p', text: 'PPT 第 57 页 telnet 场景：A 发 Seq=42 的字母，B 回 Seq=79, ACK=43（确认 42 号字节已收，期望 43）；A 再回 ACK=80（确认 79 号字节）。' }],
+    analysis: [{ type: 'p', text: 'PPT 第 58 页 telnet 场景：A 发 Seq=42 的字母，B 回 Seq=79, ACK=43（确认 42 号字节已收，期望 43）；A 再回 ACK=80（确认 79 号字节）。' }],
   },
   {
     id: 'q3.5.4-01',
@@ -91,7 +91,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['RTT', 'TimeoutInterval'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [59, 60] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [60, 61] },
     stem: [
       { type: 'p', text: '已知 α = 0.125、β = 0.25。初始 EstimatedRTT = 100 ms，DevRTT = 10 ms。测得一个新样本 SampleRTT = 120 ms。更新后的 TimeoutInterval 是多少 ms？' },
     ],
@@ -113,14 +113,14 @@ export const ch3bQuestions: Question[] = [
     tags: ['RTT', '采样'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [58] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [59] },
     stem: [{ type: 'p', text: 'SampleRTT 的测量对重传的报文段同样有效，可以直接用于更新 EstimatedRTT。' }],
     options: [
       { key: 'A', text: '正确', explain: '若重传段也能采样，发送方把"对重传段的 ACK"误当作"对原段的 ACK"，测出的 RTT 会严重偏大，导致超时值失真。' },
       { key: 'B', text: '错误', explain: '重传的段不能用于采样：发送方无法区分收到的 ACK 是对原段的确认还是对重传段的确认，测出的"RTT"可能严重失准。' },
     ],
     answer: ['B'],
-    analysis: [{ type: 'p', text: 'PPT 第 58 页：SampleRTT 是"段发出到收到 ACK"的时间，且**忽略重传**（ignore retransmissions）。' }],
+    analysis: [{ type: 'p', text: 'PPT 第 59 页：SampleRTT 是"段发出到收到 ACK"的时间，且**忽略重传**（ignore retransmissions）。' }],
   },
   {
     id: 'q3.5.5-01',
@@ -130,7 +130,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['可靠传输', '重传定时器'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [62, 63, 64] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [63, 64, 65] },
     stem: [{ type: 'p', text: '关于 TCP 的可靠数据传输（简化发送方），下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: 'TCP 使用单一重传定时器（对最老的未确认报文段计时）', explain: '正确。与 SR 的"每段一个定时器"不同。' },
@@ -150,7 +150,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['ACK生成', '延迟ACK'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [68] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [69] },
     stem: [{ type: 'p', text: '关于 TCP 接收方的 ACK 生成策略（RFC 1122/2581），下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: '期望序号的段到达且之前数据都已确认：延迟 ACK，最多等 500 ms', explain: '正确。等待与后续段合并，减少纯 ACK 数量。' },
@@ -170,7 +170,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['快速重传', '重复ACK'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [69, 70, 71] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [70, 71, 72] },
     stem: [{ type: 'p', text: 'TCP 快速重传的触发条件是：' }],
     options: [
       { key: 'A', text: '定时器超时', explain: '错误。那是超时重传。' },
@@ -179,7 +179,7 @@ export const ch3bQuestions: Question[] = [
       { key: 'D', text: '收到 NAK', explain: '错误。TCP 没有 NAK 机制；否定信号由重复 ACK 表达。' },
     ],
     answer: ['B'],
-    analysis: [{ type: 'p', text: '算法（PPT 第 71 页）：if (y > SendBase) SendBase = y; else { dupACKcount++; if (dupACKcount == 3) resend(y); }。快重传比超时快得多（约 1 个 RTT）。' }],
+    analysis: [{ type: 'p', text: '算法（PPT 第 72 页）：if (y > SendBase) SendBase = y; else { dupACKcount++; if (dupACKcount == 3) resend(y); }。快重传比超时快得多（约 1 个 RTT）。' }],
   },
   {
     id: 'q3.5.8-01',
@@ -189,7 +189,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['流量控制', 'rwnd'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [73, 74] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [74, 75] },
     stem: [{ type: 'p', text: 'TCP 流量控制中，发送方实际可发送的窗口大小由什么决定？' }],
     options: [
       { key: 'A', text: '只由 rwnd 决定', explain: '错误。还有拥塞窗口 cwnd 的约束。' },
@@ -227,7 +227,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['三次握手', '状态'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [78, 79] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [78] },
     stem: [{ type: 'p', text: '三次握手中，服务器收到客户端的 SYN 后进入的状态是：' }],
     options: [
       { key: 'A', text: 'LISTEN', explain: '错误。LISTEN 是服务器等待连接请求的初始状态。' },
@@ -265,7 +265,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['四次挥手', 'TIME_WAIT'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [80, 81] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [79, 80] },
     stem: [{ type: 'p', text: 'TCP 四次挥手中，主动关闭方（客户端）最后进入 TIME_WAIT 并等待 2×MSL 的原因包括（多选）：' }],
     options: [
       { key: 'A', text: '确保最后的 ACK 能到达对方：若该 ACK 丢失，对方会重发 FIN，需要能再次 ACK', explain: '该说法与 PPT 内容一致：此选项是对课程讲授内容的直接复述，故为正确项（详见本题解析）。' },
@@ -284,10 +284,10 @@ export const ch3bQuestions: Question[] = [
     tags: ['四次挥手', 'CLOSE_WAIT'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [81] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [80] },
     stem: [{ type: 'p', text: '服务器收到客户端的 FIN 并回 ACK 后进入 CLOSE_WAIT 状态。此时服务器：' }],
     options: [
-      { key: 'A', text: '不能收发任何数据', explain: '错误。CLOSE_WAIT 下服务器**仍可以发送**数据（PPT 第 81 页：can still send data）。' },
+      { key: 'A', text: '不能收发任何数据', explain: '错误。CLOSE_WAIT 下服务器**仍可以发送**数据（PPT 第 80 页：can still send data）。' },
       { key: 'B', text: '仍可向客户端发送数据（客户端仍能接收），发完后发送自己的 FIN', explain: '正确。TCP 全双工：客户端关闭了自己的发送方向，服务器方向仍开放。' },
       { key: 'C', text: '立即发送 FIN 并关闭', explain: '错误。服务器可能有剩余数据要发；FIN 要等数据发完。' },
       { key: 'D', text: '进入 TIME_WAIT 状态', explain: '错误。TIME_WAIT 属于主动关闭方（此处是客户端）。' },
@@ -304,10 +304,10 @@ export const ch3bQuestions: Question[] = [
     tags: ['拥塞', '代价'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [83, 84, 85, 86, 87, 88, 89, 90, 91, 92] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [82, 83, 84, 85, 86, 87, 88, 89, 90, 91] },
     stem: [{ type: 'p', text: '关于拥塞（congestion），下列说法正确的是（多选）：' }],
     options: [
-      { key: 'A', text: '拥塞的非正式定义：太多源以太快速度发送太多数据，网络处理不过来', explain: '正确。PPT 第 83 页。' },
+      { key: 'A', text: '拥塞的非正式定义：太多源以太快速度发送太多数据，网络处理不过来', explain: '正确。PPT 第 82 页。' },
       { key: 'B', text: '拥塞的表现是丢包（路由器缓存溢出）与长时延（排队）', explain: '该说法与 PPT 内容一致：此选项是对课程讲授内容的直接复述，故为正确项（详见本题解析）。' },
       { key: 'C', text: '拥塞控制与流量控制是同一个概念', explain: '错误。PPT 明确"different from flow control"：流量控制针对接收方（端到端），拥塞控制针对网络（全局）。' },
       { key: 'D', text: '拥塞的代价包括：已丢失分组消耗的传输资源全部浪费、重传流量进一步加剧拥塞', explain: '正确。PPT 第 84-92 页三个场景的核心结论。' },
@@ -323,7 +323,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['拥塞控制', '端到端', '网络辅助'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [93] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [92] },
     stem: [{ type: 'p', text: 'TCP 采用的拥塞控制方法属于：' }],
     options: [
       { key: 'A', text: '网络辅助：路由器显式告知发送方速率', explain: '错误。那是 ATM ABR 等的方法。' },
@@ -342,13 +342,13 @@ export const ch3bQuestions: Question[] = [
     tags: ['ATM', 'ABR', 'RM cell'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [94, 95, 96, 97] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [93, 94, 95, 96] },
     stem: [{ type: 'p', text: '关于 ATM ABR 拥塞控制，下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: 'RM（资源管理）信元由发送方发出，夹杂在数据信元之间', explain: '该说法与 PPT 内容一致：此选项是对课程讲授内容的直接复述，故为正确项（详见本题解析）。' },
       { key: 'B', text: 'NI 位表示"轻微拥塞，不要再增加速率"，CI 位表示"拥塞指示"', explain: '正确。这些位由沿途交换机设置。' },
       { key: 'C', text: 'RM 信元中的 ER（显式速率）字段为 2 字节，拥塞的交换机可把它改小；发送方最终以路径上最小的 ER 为速率上限', explain: '该说法与 PPT 内容一致：此选项是对课程讲授内容的直接复述，故为正确项（详见本题解析）。' },
-      { key: 'D', text: '数据信元中的 EFCI 位由拥塞的交换机置 1，接收方据此把返回的 RM 信元中的 CI 位置 1', explain: '正确。PPT 第 96 页。' },
+      { key: 'D', text: '数据信元中的 EFCI 位由拥塞的交换机置 1，接收方据此把返回的 RM 信元中的 CI 位置 1', explain: '正确。PPT 第 95 页。' },
       { key: 'E', text: 'ABR 采用端到端拥塞控制，不依赖网络反馈', explain: '错误。ABR 恰恰是网络辅助方法的代表：交换机直接修改信元中的控制字段。' },
     ],
     answer: ['A', 'B', 'C', 'D'],
@@ -363,7 +363,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['AIMD', '拥塞控制'],
     difficulty: 'easy',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [98, 99] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [97, 98] },
     stem: [{ type: 'p', text: '关于 TCP 的带宽探测（AIMD），下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: 'AIMD = 加法增大（Additive Increase）+ 乘法减小（Multiplicative Decrease）', explain: '该说法与 PPT 内容一致：此选项是对课程讲授内容的直接复述，故为正确项（详见本题解析）。' },
@@ -383,7 +383,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['慢启动', '指数增长'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [100, 101, 102] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [99, 100, 101] },
     stem: [{ type: 'p', text: '慢启动阶段，cwnd 的增长方式是：' }],
     options: [
       { key: 'A', text: '每个 RTT 增加 1 个 MSS（线性）', explain: '错误。线性增长是拥塞避免阶段。' },
@@ -402,7 +402,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['cwnd', '拥塞避免'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [103] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [102] },
     stem: [
       { type: 'p', text: 'TCP 处于拥塞避免阶段，当前 cwnd = 8 MSS，ssthresh = 20 MSS。经过一个 RTT（期间无丢包，所有段都被确认），cwnd 变为多少 MSS？' },
     ],
@@ -424,7 +424,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['超时', '快恢复'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [104, 106] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [103, 107] },
     stem: [{ type: 'p', text: 'cwnd = 24 MSS 时发生超时事件。按照 TCP 拥塞控制（教学模型），超时后的 ssthresh 与 cwnd 分别是：' }],
     options: [
       { key: 'A', text: 'ssthresh = 12 MSS，cwnd = 1 MSS', explain: '正确。超时 → ssthresh = cwnd/2 = 12，cwnd = 1 MSS，回到慢启动。' },
@@ -443,7 +443,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['拥塞控制', 'FSM'],
     difficulty: 'hard',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [104] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [103] },
     stem: [{ type: 'p', text: '关于 TCP 拥塞控制 FSM（教学模型），下列说法正确的是（多选）：' }],
     options: [
       { key: 'A', text: '超时事件：ssthresh = cwnd/2，cwnd = 1 MSS，dupACKcount = 0，重传缺失段', explain: '该说法与 PPT 内容一致：此选项是对课程讲授内容的直接复述，故为正确项（详见本题解析）。' },
@@ -463,7 +463,7 @@ export const ch3bQuestions: Question[] = [
     tags: ['TCP变体', 'Tahoe', 'Reno'],
     difficulty: 'medium',
     source: 'ppt',
-    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [105] },
+    sourceRef: { kind: 'ppt', ppt: 'Chapter3', slides: [104] },
     stem: [{ type: 'p', text: 'TCP Tahoe 与 TCP Reno 的关键区别是：' }],
     options: [
       { key: 'A', text: 'Tahoe 有快恢复，Reno 没有', explain: '错误。方向反了：Reno 引入快恢复，Tahoe 没有。' },

@@ -13,7 +13,7 @@ export const ch2S27: Subsection[] = [
                 '套接字是主机本地、由应用创建、由操作系统控制的一扇“门”，应用进程借它收发消息；Socket API 提供不可靠数据报与可靠字节流两类服务。',
               tags: ['Socket', '套接字API', '字节流', '数据报'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [108, 109] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [110, 111] },
                 { kind: 'supplement', note: '补充：socket API 的历史（BSD sockets）与跨平台封装' },
               ],
               insight: {
@@ -29,7 +29,7 @@ export const ch2S27: Subsection[] = [
                   'Socket API 提供两种传输服务：' +
                   '**不可靠数据报（unreliable datagram）**与可靠的、面向字节流的（reliable, byte stream-oriented）传输。',
                 mechanism:
-                  'PPT 第 109 页画出了职责划分：**套接字由应用开发者控制**；' +
+                  'PPT 第 111 页画出了职责划分：**套接字由应用开发者控制**；' +
                   '套接字之下的 TCP（含缓冲区与状态变量）由操作系统控制。' +
                   '应用面对的是一个流（stream）抽象：TCP 提供“从一个进程到另一个进程的可靠字节传输”，' +
                   '应用只需读写字节，不必关心分包、重组和丢包重传。',
@@ -43,7 +43,7 @@ export const ch2S27: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    '==Socket API== 是应用层程序访问网络的方式（PPT 第 108 页）。' +
+                    '==Socket API== 是应用层程序访问网络的方式（PPT 第 110 页）。' +
                     '套接字由应用显式创建、使用与释放（explicitly created, used, released by apps），' +
                     '采用客户-服务器范式。Socket API 提供两类传输服务：' +
                     '不可靠数据报，以及可靠的、面向字节流的传输。',
@@ -57,7 +57,7 @@ export const ch2S27: Subsection[] = [
                 {
                   type: 'figure',
                   alt: '套接字是应用进程与端到端传输协议之间的门',
-                  caption: 'PPT 第 109 页：Socket programming using TCP',
+                  caption: 'PPT 第 111 页：Socket programming using TCP',
                   ascii:
                     '  主机或服务器进程                     主机或服务器进程\n  ┌───────────────────┐              ┌───────────────────┐\n  │                   │              │                   │\n  │   ┌───────────┐   │              │   ┌───────────┐   │\n  │   │   socket  │   │              │   │   socket  │   │\n  │   │ (由应用    │   │              │   │ (由应用    │   │\n  │   │  开发者    │   │              │   │  开发者    │   │\n  │   │  控制)    │   │              │   │  控制)    │   │\n  │   └─────┬─────┘   │              │   └─────┬─────┘   │\n  │         │         │              │         │         │\n  │   ┌─────▼─────┐   │              │   ┌─────▼─────┐   │\n  │   │TCP + 缓冲 │   │   互联网      │   │TCP + 缓冲 │   │\n  │   │区 + 变量  │   │◄────────────►│   │区 + 变量  │   │\n  │   │(由操作系统 │   │              │   │(由操作系统 │   │\n  │   │  控制)    │   │              │   │  控制)    │   │\n  │   └───────────┘   │              │   └───────────┘   │\n  └───────────────────┘              └───────────────────┘\n        socket：应用进程与端到端传输协议（UDP 或 TCP）之间的门',
                 },
@@ -133,7 +133,7 @@ export const ch2S27: Subsection[] = [
                 '服务器必须先运行并创建监听套接字；客户端创建套接字并指定服务器 IP 与端口发起连接；服务器 accept 后为每个客户端创建独立的连接套接字，靠源端口区分客户端。',
               tags: ['TCP', '套接字编程', 'accept', 'connect', '字节流'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [110, 111, 112, 113, 114, 115, 116] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [112, 113, 114, 115, 116, 117, 118] },
               ],
               insight: {
                 why:
@@ -156,7 +156,7 @@ export const ch2S27: Subsection[] = [
                   '这是“单线程/多线程/事件驱动”三种服务器实现方式的共同基础。',
               },
               blocks: [
-                { type: 'h', text: '一、服务器先就位，客户端再联系（PPT 第 110 页）' },
+                { type: 'h', text: '一、服务器先就位，客户端再联系（PPT 第 112 页）' },
                 {
                   type: 'list',
                   items: [
@@ -167,13 +167,13 @@ export const ch2S27: Subsection[] = [
                     '当客户端创建套接字时，**客户端的 TCP 就与服务器的 TCP 建立了连接**',
                   ],
                 },
-                { type: 'h', text: '二、服务器如何同时服务多个客户端（PPT 第 111 页）' },
+                { type: 'h', text: '二、服务器如何同时服务多个客户端（PPT 第 113 页）' },
                 {
                   type: 'list',
                   items: [
                     '服务器 TCP 被联系时，**为服务器进程创建一个新套接字**，用于与该客户端通信',
                     '这使服务器能**同时与多个客户端对话**',
-                    '**通过源端口号区分不同客户端**（更多细节见第三章 s3.2.4）',
+                    '**用源 IP、源端口、目的 IP、目的端口组成的四元组区分已建立的 TCP 连接**（见第三章“面向连接分用”）',
                     '从应用视角看，TCP 提供**可靠、有序的字节传输（像一根“管道 pipe”）**',
                   ],
                 },
@@ -189,7 +189,7 @@ export const ch2S27: Subsection[] = [
                   title: '记忆口诀',
                   text: '**服务器两把钥匙**：一把（==监听套接字==）负责“等人来”，另一把（连接套接字）负责“和人谈”。',
                 },
-                { type: 'h', text: '三、流（stream）术语（PPT 第 112 页）' },
+                { type: 'h', text: '三、流（stream）术语（PPT 第 114 页）' },
                 {
                   type: 'list',
                   items: [
@@ -198,7 +198,7 @@ export const ch2S27: Subsection[] = [
                     '**输出流（output stream）**：附加在进程的某个输出源上，例如显示器或套接字',
                   ],
                 },
-                { type: 'h', text: '四、示例应用（PPT 第 113 页）' },
+                { type: 'h', text: '四、示例应用（PPT 第 115 页）' },
                 {
                   type: 'p',
                   text: '一个简单的客户-服务器应用，做的事是“**把用户输入的一行变成大写回显**”：',
@@ -216,7 +216,7 @@ export const ch2S27: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'TCP 客户/服务器套接字交互时序',
-                  caption: 'PPT 第 114 页：Client/server socket interaction — TCP',
+                  caption: 'PPT 第 116 页：Client/server socket interaction — TCP',
                   ascii:
                     '  服务器（运行在 hostid 上）                    客户端\n  ┌────────────────────────────┐            ┌─────────────────┐\n  │ 创建套接字，用于接收请求：   │            │ 创建套接字，      │\n  │ serverSocket = socket()     │            │ 连接到 hostid,   │\n  │  (port = x)                 │            │  port = x        │\n  │                            │            │ clientSocket=    │\n  │                            │            │  socket()        │\n  │                            │◄─── TCP 连接建立 ───►│                 │\n  │ 等待传入的连接请求          │            │                 │\n  │ connectionSocket =         │            │ 用 clientSocket  │\n  │   serverSocket.accept()    │            │  发送请求        │\n  │                            │◄───── 请求 ──────────│                 │\n  │ 从 connectionSocket 读请求  │            │                 │\n  │ 向 connectionSocket 写回复  │            │                 │\n  │                            │────── 回复 ─────────►│ 从 clientSocket │\n  │                            │            │  读回复          │\n  │ 关闭 connectionSocket       │            │ 关闭 clientSocket│\n  └────────────────────────────┘            └─────────────────┘',
                 },
@@ -268,7 +268,7 @@ export const ch2S27: Subsection[] = [
                   title: '补充：并发服务器的两种写法',
                   text:
                     '① **线程式**：每次 accept 后新建一个线程处理该 connectionSocket；实现简单，是许多教材示例的做法。' +
-                    '② **事件驱动式**：单线程用 `select`/`epoll` 轮询多个连接（PPT 第 123 页的简易 Web 服务器即采用类似思路）；' +
+                    '② **事件驱动式**：单线程用 `select`/`epoll` 轮询多个连接（PPT 第 125 页的简易 Web 服务器即采用类似思路）；' +
                     '适合连接数大但每个连接交互简单的场景。',
                 },
                 {
@@ -300,7 +300,7 @@ export const ch2S27: Subsection[] = [
                 'UDP 没有连接也没有握手：发送方在每个数据报上显式附加目的 IP 与端口，接收方必须从收到的数据报中提取源 IP 与端口；数据可能乱序或丢失。',
               tags: ['UDP', '套接字编程', 'DatagramSocket', '无连接'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [118, 119, 120, 121, 122] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [120, 121, 122, 123, 124] },
               ],
               insight: {
                 why:
@@ -324,7 +324,7 @@ export const ch2S27: Subsection[] = [
                   '③ **需自行处理丢包与乱序**：应用层可能要加序号、校验、超时重传等机制。',
               },
               blocks: [
-                { type: 'h', text: '一、UDP 的主要特点（PPT 第 118 页）' },
+                { type: 'h', text: '一、UDP 的主要特点（PPT 第 120 页）' },
                 {
                   type: 'list',
                   items: [
@@ -353,11 +353,11 @@ export const ch2S27: Subsection[] = [
                     '接收时必须从数据报中读出来源的 IP 与端口（否则无法回复）。' +
                     '这是判断题高频点。',
                 },
-                { type: 'h', text: '二、客户/服务器套接字交互（PPT 第 119 页）' },
+                { type: 'h', text: '二、客户/服务器套接字交互（PPT 第 121 页）' },
                 {
                   type: 'figure',
                   alt: 'UDP 客户/服务器套接字交互',
-                  caption: 'PPT 第 119 页：Client/server socket interaction — UDP',
+                  caption: 'PPT 第 121 页：Client/server socket interaction — UDP',
                   ascii:
                     '  服务器（运行在 hostid 上）                    客户端\n  ┌────────────────────────────┐            ┌─────────────────┐\n  │ 创建套接字，用于接收请求：   │            │ 创建套接字：     │\n  │ serverSocket =              │            │ clientSocket =  │\n  │   DatagramSocket()          │            │  DatagramSocket()│\n  │                            │            │                 │\n  │ 从 serverSocket 读请求       │◄─── 请求 ──│ 用 clientSocket  │\n  │ （数据 + 源 IP + 源端口）    │   (含地址)  │  发送数据报      │\n  │                            │            │                 │\n  │ 向 serverSocket 写回复，      │            │                 │\n  │ **显式指定客户端主机地址      │──── 回复 ─►│ 从 clientSocket │\n  │   与端口号**                 │            │  读回复          │\n  │                            │            │ 关闭 clientSocket│\n  └────────────────────────────┘            └─────────────────┘',
                 },
@@ -376,7 +376,7 @@ export const ch2S27: Subsection[] = [
                     'Java 里区分得最清楚：' +
                     'TCP 用 `getInputStream()` / `getOutputStream()` —— **字节流**；' +
                     'UDP 用 `DatagramPacket` —— **数据报**。' +
-                    'PPT 第 120 页的图注也明确写着：' +
+                    'PPT 第 122 页的图注也明确写着：' +
                     '“Output: sends packet (TCP sent ‘byte stream’)；Input: receives packet (TCP received ‘byte stream’)”。',
                 },
                 {
@@ -392,7 +392,7 @@ export const ch2S27: Subsection[] = [
                     ['`packet.getLength()`', '取实际数据长度（UDP 数据报可能被截断）'],
                   ],
                 },
-                { type: 'h', text: '三、Java UDP 服务器（PPT 第 122 页）' },
+                { type: 'h', text: '三、Java UDP 服务器（PPT 第 126 页）' },
                 {
                   type: 'p',
                   text: '服务器的处理流程如下：',
@@ -455,7 +455,7 @@ export const ch2S27: Subsection[] = [
                 '简易 Web 服务器处理一个 HTTP 请求：接受连接、解析首部、从文件系统取得所请求的文件、生成“首部行 + 文件”的 HTTP 响应报文并发回客户端。',
               tags: ['Web服务器', 'Socket编程', 'HTTP'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [123] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [125] },
               ],
               insight: {
                 why:
@@ -485,7 +485,7 @@ export const ch2S27: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    '构建简易 Web 服务器（PPT 第 123 页）是本章的综合实践。它==只处理一个 HTTP 请求==，流程如下：',
+                    '构建简易 Web 服务器（PPT 第 125 页）是本章的综合实践。它==只处理一个 HTTP 请求==，流程如下：',
                 },
                 {
                   type: 'list',
@@ -502,7 +502,7 @@ export const ch2S27: Subsection[] = [
                 {
                   type: 'figure',
                   alt: '简易 Web 服务器的处理流程',
-                  caption: 'PPT 第 123 页：Building a simple Web server',
+                  caption: 'PPT 第 125 页：Building a simple Web server',
                   ascii:
                     '  浏览器                          简易 Web 服务器\n    │  ① TCP 连接 (port 80)          │\n    │──────────────────────────────►│  serverSocket.accept()\n    │                               │\n    │  ② GET /index.html HTTP/1.1    │\n    │──────────────────────────────►│  解析请求行与首部行\n    │                               │  读取请求的文件\n    │                               │  (File / FileInputStream)\n    │                               │\n    │  ③ HTTP/1.1 200 OK            │\n    │     Content-Type: text/html   │\n    │     Content-Length: 2652      │\n    │     (空行)                     │\n    │     <文件内容>                 │\n    │◄──────────────────────────────│  写回连接套接字并关闭\n    │  ④ 浏览器渲染页面              │',
                 },

@@ -1,9 +1,12 @@
+import { toolbarGlass, useHyalite } from '../glass/useHyalite'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { search, type SearchHit } from '../../content/registry'
 import { useSidebar } from '../../hooks/useSidebar'
 
 export default function TopBar({ theme, onToggleTheme }: { theme: string; onToggleTheme: () => void }) {
+  const header = useRef<HTMLElement>(null)
+  useHyalite(header, toolbarGlass)
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [hits, setHits] = useState<SearchHit[]>([])
@@ -58,9 +61,8 @@ export default function TopBar({ theme, onToggleTheme }: { theme: string; onTogg
   }
 
   return (
-    <header
-      className="no-print sticky top-0 z-30 h-14 flex items-center gap-3 px-4 border-b"
-      style={{ background: 'color-mix(in srgb, var(--surface) 88%, transparent)', backdropFilter: 'blur(10px)', borderColor: 'var(--border)' }}
+    <header ref={header}
+      className="no-print sticky top-0 z-30 h-14 glass top-toolbar"
     >
       <button
         onClick={() => useSidebar.getState().setOpen(true)}
@@ -80,16 +82,15 @@ export default function TopBar({ theme, onToggleTheme }: { theme: string; onTogg
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           placeholder="搜索知识点、题目、协议名…"
-          className="w-full px-3.5 py-1.5 rounded-lg text-sm outline-none transition"
-          style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)' }}
+          className="search-input w-full px-3.5 py-1.5 text-sm outline-none transition"
+          style={{ border: '1px solid var(--border)', color: 'var(--text)' }}
         />
-        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] muted pointer-events-none hidden sm:block">
+        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs muted pointer-events-none hidden sm:block">
           <span className="kbd">⌘K</span>
         </span>
         {open && hits.length > 0 && (
           <div
-            className="absolute top-full left-0 right-0 mt-1.5 card overflow-hidden z-50 max-h-[70vh] overflow-y-auto"
-            style={{ boxShadow: '0 12px 32px rgba(16,24,40,0.14)' }}
+            className="absolute top-full left-0 right-0 mt-1.5 search-results overflow-hidden z-50 max-h-[70vh] overflow-y-auto"
           >
             {hits.map((h, i) => (
               <button
@@ -102,12 +103,12 @@ export default function TopBar({ theme, onToggleTheme }: { theme: string; onTogg
                 style={{ borderColor: 'var(--border)' }}
               >
                 <div className="text-sm flex items-center gap-2">
-                  <span className="chip text-[10px] py-0 px-1 shrink-0">
+                  <span className="chip text-xs py-0 px-1 shrink-0">
                     {h.kind === 'question' ? '题' : '知'}
                   </span>
                   <span className="truncate">{h.title}</span>
                 </div>
-                <div className="text-[11px] muted mt-0.5 truncate pl-1">{h.subtitle}</div>
+                <div className="text-xs muted mt-0.5 truncate pl-1">{h.subtitle}</div>
               </button>
             ))}
           </div>
@@ -116,7 +117,9 @@ export default function TopBar({ theme, onToggleTheme }: { theme: string; onTogg
 
       <div className="flex items-center gap-1.5 ml-auto">
         <button onClick={onToggleTheme} className="btn-ghost !px-2 text-xs" aria-label={theme === 'dark' ? '切换浅色主题' : '切换深色主题'} title={theme === 'dark' ? '切换浅色主题' : '切换深色主题'}>
-          <span aria-hidden="true" className="font-semibold">{theme === 'dark' ? '深' : '浅'}</span><span className="hidden sm:inline">色模式</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            {theme === 'dark' ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></> : <path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>}
+          </svg>
         </button>
       </div>
     </header>

@@ -13,7 +13,7 @@ export const ch2S21: Subsection[] = [
                 '应用层软件只运行在端系统上，网络核心不运行用户应用；开发网络应用 = 编写在不同端系统上运行、通过网络通信的程序。',
               tags: ['应用层', '端系统', '分层'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [4, 5, 6] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [4, 5, 6] },
                 { kind: 'supplement', note: '补充：端系统与网络核心的职责划分，参见第一章 s1.1.1「网、机、线」' },
               ],
               insight: {
@@ -152,7 +152,7 @@ export const ch2S21: Subsection[] = [
                 '三大应用架构：客户-服务器（服务器 always-on + 永久 IP，客户端间歇连接 + 动态 IP）、纯 P2P（自扩展、管理复杂）、混合架构（Skype、即时消息）。',
               tags: ['客户-服务器', 'P2P', '混合架构', '数据中心'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [8, 9, 10, 11, 12] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [8, 9, 10, 11, 12] },
                 { kind: 'supplement', note: '补充：Google 数据中心成本数据来自 2007 年前后公开报道' },
               ],
               insight: {
@@ -333,7 +333,7 @@ export const ch2S21: Subsection[] = [
                 '进程是主机上运行的程序；套接字类比“门”，进程从门里收发消息；仅有 32 位 IP 地址不够定位进程，还需端口号（HTTP 80、邮件 25）。',
               tags: ['进程', '套接字', '端口号', '多路复用'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [13, 14, 15] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [13, 14, 15] },
                 { kind: 'supplement', note: '补充：端口号的完整分配见 IANA，知名端口 0-1023' },
               ],
               insight: {
@@ -478,7 +478,7 @@ export const ch2S21: Subsection[] = [
                 '应用层协议规定消息类型、语法、语义与发送/响应规则；公开协议由 RFC 定义（HTTP、SMTP），私有协议如 Skype、PPStream。',
               tags: ['应用层协议', 'RFC', '语法', '语义', '互操作'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [16] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [16] },
                 { kind: 'external', label: 'RFC 9110: HTTP Semantics', url: 'https://www.rfc-editor.org/rfc/rfc9110' },
               ],
               insight: {
@@ -588,7 +588,7 @@ export const ch2S21: Subsection[] = [
                 '应用对传输层有四类需求：数据完整性（可靠/可容忍丢失）、时延、吞吐量、安全性；各应用需求差异由 PPT 第 18 页需求表总结。',
               tags: ['传输服务需求', '可靠性', '时延', '吞吐量', '安全性'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [17, 18] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [17, 18] },
                 { kind: 'kaoyan', note: '王道考研：应用层与传输层需求的对应关系常以选择题形式出现' },
               ],
               insight: {
@@ -708,7 +708,7 @@ export const ch2S21: Subsection[] = [
                 'TCP 提供面向连接、可靠、流量控制与拥塞控制，但不保证时延与带宽；UDP 只提供不可靠数据报传送。应用层协议与传输层协议一一对应（PPT 第 21 页）。',
               tags: ['TCP', 'UDP', '应用层协议', '传输层'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [19, 20, 21] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [19, 20, 21] },
                 { kind: 'kaoyan', note: '王道考研：应用层协议与传输层协议的对应关系常考' },
               ],
               insight: {

@@ -19,13 +19,13 @@ export default function CompareIndexPage() {
             {c.intro && <p className="text-[0.88rem] muted leading-relaxed mb-3">{c.intro}</p>}
             <div className="flex flex-wrap gap-1.5 mb-3">
               {c.tags.map((t) => (
-                <span key={t} className="chip text-[10px]">{t}</span>
+                <span key={t} className="chip text-xs">{t}</span>
               ))}
             </div>
-            <div className="text-[11px] muted">
+            <div className="text-xs muted">
               对比对象：{c.subjects.join(' vs ')}
             </div>
-            <div className="text-[11px] muted mt-1">
+            <div className="text-xs muted mt-1">
               来自 {c.chapterIds.map((id) => chapterById.get(id)?.title ?? id).join('、')}
             </div>
           </Link>

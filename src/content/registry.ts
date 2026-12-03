@@ -12,7 +12,11 @@ import { questions } from './questions/index'
 import { comparisons } from './comparisons'
 import { demoMetas } from './demos'
 
-export const chapters: Chapter[] = [ch1, ch2, ch3]
+import { ch4 } from './chapters/ch4'
+import { ch5 } from './chapters/ch5'
+import { ch6 } from './chapters/ch6'
+
+export const chapters: Chapter[] = [ch1, ch2, ch3, ch4, ch5, ch6]
 
 export { comparisons, questions }
 
@@ -194,4 +198,4 @@ export function coverageStats() {
 }
 
 /** 内容版本号：随内容更新变化，用于记录用户数据对应的内容版本 */
-export const CONTENT_VERSION = '2026.10.22-v1'
+export const CONTENT_VERSION = '2026.12.03-v2'

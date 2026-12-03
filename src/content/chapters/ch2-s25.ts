@@ -13,13 +13,13 @@ export const ch2S25: Subsection[] = [
                 '集中式名字数据库不可行：单点故障、流量瓶颈、距离太远、维护困难；因此 DNS 采用分布式层次数据库。',
               tags: ['DNS', '分布式', '层次数据库', '单点故障'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [79] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [80] },
                 { kind: 'supplement', note: '补充：DNS 协议本身为 RFC 1034/1035，现行为 RFC 1034/1035 + RFC 6891 等' },
               ],
               insight: {
                 why:
                   '互联网需要一个“名字 → 地址”的目录服务。为什么不能做成一台中央服务器？' +
-                  'PPT 第 79 页给出四条硬伤——**单点故障、流量、距离、维护**：' +
+                  'PPT 第 80 页给出四条硬伤——**单点故障、流量、距离、维护**：' +
                   '单点故障（single point of failure）指中央服务器宕机，整个互联网失去名字解析；' +
                   '流量（traffic）指全球查询都打到一处，带宽与处理能力无法承受；' +
                   '距离（Distant）指物理距离决定 RTT，地球另一端的用户查询延迟极大；' +
@@ -45,7 +45,7 @@ export const ch2S25: Subsection[] = [
                     '它把主机名（hostname）映射为 IP 地址。' +
                     '在讲 DNS 的结构之前，先回答一个更根本的问题：**为什么不把名字目录做成集中式的？**',
                 },
-                { type: 'h', text: '为什么不能集中式？（PPT 第 79 页）' },
+                { type: 'h', text: '为什么不能集中式？（PPT 第 80 页）' },
                 {
                   type: 'table',
                   caption: '集中式名字数据库的四大问题',
@@ -63,7 +63,7 @@ export const ch2S25: Subsection[] = [
                   title: '结论',
                   text:
                     '**集中式不能满足网络规模的需求！采用分布式层次数据库！**' +
-                    '这句话是 PPT 第 79 页的原文结论，也是本知识点的答题要点。',
+                    '这句话是 PPT 第 80 页的原文结论，也是本知识点的答题要点。',
                 },
                 { type: 'h', text: '分布式层次数据库如何解决这四个问题' },
                 {
@@ -119,7 +119,7 @@ export const ch2S25: Subsection[] = [
                 'DNS 提供四项服务：主机名到 IP 地址的转换、主机别名（规范名与别名）、邮件服务器别名、负载分配（一组 IP 地址对应一个规范名）。',
               tags: ['DNS', '别名', 'CNAME', 'MX', '负载分配'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [79] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [80] },
                 { kind: 'supplement', note: '补充：四种服务分别对应 A/NS/CNAME/MX 四类资源记录，见 k2.5.6' },
               ],
               insight: {
@@ -129,7 +129,7 @@ export const ch2S25: Subsection[] = [
                   '邮件投递不能直接用主机名（要 MX 记录）。' +
                   '把这些能力都放进 DNS 一棵树，才有了统一的、可委派的命名体系。',
                 coreIdea:
-                  'DNS 提供的服务有四项（PPT 第 79 页）：' +
+                  'DNS 提供的服务有四项（PPT 第 80 页）：' +
                   '① 主机名到 IP 地址的转换（hostname to IP address translation）；' +
                   '② 主机别名（host aliasing）：规范名（canonical name）与别名（alias）；' +
                   '③ 邮件服务器别名（mail server aliasing）；' +
@@ -150,11 +150,11 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    'DNS 是互联网的**分布式层次数据库**，向全网提供四项核心服务（PPT 第 79 页）。',
+                    'DNS 是互联网的**分布式层次数据库**，向全网提供四项核心服务（PPT 第 80 页）。',
                 },
                 {
                   type: 'table',
-                  caption: 'DNS 提供的四项服务（PPT 第 79 页）',
+                  caption: 'DNS 提供的四项服务（PPT 第 80 页）',
                   headers: ['服务', '英文', '说明', '对应 RR 类型'],
                   rows: [
                     ['主机名到 IP 地址转换', 'Hostname to IP address translation', '最基本的功能：www.sina.com → 60.215.128.150', 'A'],
@@ -191,7 +191,7 @@ export const ch2S25: Subsection[] = [
                   tone: 'exam',
                   title: '考点：四种服务 ↔ 四类 RR 一一对应',
                   text:
-                    '这是本章最核心的对应关系，PPT 第 93 页的 10 分考题正是考它：' +
+                    '这是本章最核心的对应关系，PPT 第 94 页的 10 分考题正是考它：' +
                     '**主机名→IP = A；域→权威服务器 = NS；别名→规范名 = CNAME；邮件别名→邮件服务器 = MX。**' +
                     '注意别把 NS 与 CNAME 记混：NS 的 Name 是域（如 com、sina.com），' +
                     'CNAME 的 Name 是主机别名（如 www.ibm.com）。',
@@ -230,7 +230,7 @@ export const ch2S25: Subsection[] = [
                 'DNS 名称空间分为根、顶级域、权威三类服务器：13 个根名称服务器引导到顶级域服务器（com/org/edu/cn 等），顶级域再委派到各机构的权威服务器。',
               tags: ['DNS', '根服务器', '顶级域', '权威服务器', '委派'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [80, 81, 82, 83] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [81, 82, 83, 84] },
                 { kind: 'supplement', note: '补充：根服务器部署细节（任播 IP、anycast）' },
               ],
               insight: {
@@ -244,7 +244,7 @@ export const ch2S25: Subsection[] = [
                   '层次为：**根名称服务器（root name servers）→ 顶级域名称服务器（TLD servers）→ 权威名称服务器（authoritative name servers）**。' +
                   '根服务器负责引导查询获取顶级域名称服务器的域名及对应的 IP 地址。',
                 mechanism:
-                  'PPT 第 80 页给出了 www.sina.com 的三级解析过程：' +
+                  'PPT 第 81 页给出了 www.sina.com 的三级解析过程：' +
                   '① 客户端向根服务器查询，根服务器告知 **.com DNS 服务器**的位置；' +
                   '② 客户端向 com DNS 服务器查询，com 服务器告知 **sina.com DNS 服务器**（权威名称服务器，安置在网站）的位置；' +
                   '③ 客户端向 sina.com 的权威服务器查询，得到 www.sina.com 的 IP 地址。',
@@ -274,11 +274,11 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'DNS 层次结构：根 → 顶级域 → 权威',
-                  caption: 'PPT 第 80 页：Hierarchical DNS',
+                  caption: 'PPT 第 81 页：Hierarchical DNS',
                   ascii:
                     '                        ┌──────────────┐\n                        │  根 DNS 服务器 │  (Root DNS Servers)\n                        └───────┬──────┘\n          ┌───────────────────┼───────────────────┐\n     ┌────▼─────┐        ┌────▼─────┐        ┌────▼─────┐\n     │ com DNS  │        │ org DNS  │        │ edu DNS  │\n     │ 服务器    │        │ 服务器    │        │ 服务器    │\n     └────┬─────┘        └────┬─────┘        └────┬─────┘\n          │                  │                  │\n     ┌────▼──────────┐  ┌────▼──────────┐  ┌────▼──────────┐\n     │ sina.com DNS  │  │ yahoo.com DNS │  │ poly.edu DNS   │\n     │ 服务器(权威)   │  │ 服务器(权威)   │  │ 服务器(权威)    │\n     └────┬──────────┘  └───────────────┘  └────┬──────────┘\n          │                                     │\n   ┌──────┴───────┐                     ┌──────┴───────┐\n   │ www.sina.com  │                     │  umass.edu    │\n   │ → IP 地址     │                     │  DNS 服务器   │\n   └──────────────┘                     └──────────────┘',
                 },
-                { type: 'h', text: '一、根名称服务器（PPT 第 81 页）' },
+                { type: 'h', text: '一、根名称服务器（PPT 第 82 页）' },
                 {
                   type: 'p',
                   text:
@@ -288,7 +288,7 @@ export const ch2S25: Subsection[] = [
                 },
                 {
                   type: 'table',
-                  caption: '13 个根名称服务器及其运营方（PPT 第 81 页）',
+                  caption: '13 个根名称服务器及其运营方（PPT 第 82 页）',
                   headers: ['标识', '运营方与地点'],
                   rows: [
                     ['a', 'Verisign, Dulles, VA（另有 11 个地点）'],
@@ -316,7 +316,7 @@ export const ch2S25: Subsection[] = [
                     '它不保存 `www.sina.com` 这类具体主机的地址。' +
                     '这就是为什么根服务器能扛住全球流量：**它返回的数据极少，且结果可以长期缓存**。',
                 },
-                { type: 'h', text: '二、顶级域服务器（PPT 第 82 页）' },
+                { type: 'h', text: '二、顶级域服务器（PPT 第 83 页）' },
                 {
                   type: 'p',
                   text:
@@ -336,7 +336,7 @@ export const ch2S25: Subsection[] = [
                     '每一级权威服务器同时保存着“下一级 NS 记录 + 对应 A 记录”，' +
                     '这就是它能当“路标”的原因。',
                 },
-                { type: 'h', text: '三、权威服务器（PPT 第 83 页）' },
+                { type: 'h', text: '三、权威服务器（PPT 第 84 页）' },
                 {
                   type: 'p',
                   text:
@@ -377,7 +377,7 @@ export const ch2S25: Subsection[] = [
                 '本地名称服务器不属于 DNS 层次，但每家 ISP 都有一个（“默认名称服务器”），主机把 DNS 查询发给它，它充当代理把查询转发进层次结构。',
               tags: ['DNS', '本地名称服务器', '缓存', 'nslookup'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [84, 88] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [85, 89] },
                 { kind: 'supplement', note: '补充：nslookup 的实际使用与常见输出字段解释' },
               ],
               insight: {
@@ -394,7 +394,7 @@ export const ch2S25: Subsection[] = [
                   '本地名称服务器充当代理（acts as proxy），把查询转发进 DNS 层次结构。',
                 mechanism:
                   '典型配置：Windows 的“本地连接”设置里的“首选 DNS 服务器”填的就是本地名称服务器地址' +
-                  '（PPT 第 84 页举例为 202.102.128.68）。' +
+                  '（PPT 第 85 页举例为 202.102.128.68）。' +
                   '本地名称服务器内部维护**缓存**：' +
                   '把查到的 A 记录按 TTL 缓存，也把“某顶级域服务器在哪里”这类转介结果缓存下来。' +
                   '缓存是 DNS 性能与可扩展性的关键。',
@@ -408,7 +408,7 @@ export const ch2S25: Subsection[] = [
                   type: 'p',
                   text:
                     '本地名称服务器（local name server）不属于 DNS 层次结构' +
-                    '（does not strictly belong to hierarchy）（PPT 第 84 页）。' +
+                    '（does not strictly belong to hierarchy）（PPT 第 85 页）。' +
                     '每家 ISP——无论是居民 ISP、公司还是大学——都会部署一台，' +
                     '它也称为**默认名称服务器**（default name server）。',
                 },
@@ -416,7 +416,7 @@ export const ch2S25: Subsection[] = [
                   type: 'p',
                   text:
                     '在 Windows 中，“本地连接”设置里的**“首选 DNS 服务器”**填的就是本地名称服务器地址' +
-                    '（PPT 第 84 页给出的实例是 202.102.128.68）。' +
+                    '（PPT 第 85 页给出的实例是 202.102.128.68）。' +
                     '当主机发起 DNS 查询时，查询会先发给这个本地名称服务器；' +
                     '它**充当代理（acts as proxy）**，把查询转发进 DNS 层次结构。',
                 },
@@ -453,11 +453,11 @@ export const ch2S25: Subsection[] = [
                     '③ 就近性：用户只与本地服务器通信，物理距离短。' +
                     '**没有本地名称服务器，DNS 根本跑不起来**——这正是 k2.5.1 中“集中式流量问题”的现实答案。',
                 },
-                { type: 'h', text: '动手实验：用 NSLOOKUP 逐层查询（PPT 第 88 页作业）' },
+                { type: 'h', text: '动手实验：用 NSLOOKUP 逐层查询（PPT 第 89 页作业）' },
                 {
                   type: 'p',
                   text:
-                    'PPT 第 88 页的作业要求：**在课余任选一个网络地址，' +
+                    'PPT 第 89 页的作业要求：**在课余任选一个网络地址，' +
                     '利用 NSLOOKUP 命令对本地名称服务器中缓存该域名的 DNS 层次记录进行逐层查询并加以解释，' +
                     '以报告的形式提交。**',
                 },
@@ -525,7 +525,7 @@ export const ch2S25: Subsection[] = [
                 '迭代查询：被询问的服务器回复“去问这个服务器”，把查询负担留给客户端；递归查询：把名字解析的负担全部压在被询问的服务器上。本地 DNS 对客户端用递归、对层次用迭代。',
               tags: ['DNS', '迭代查询', '递归查询', '根服务器'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [85, 90, 91, 92] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [86, 91, 92, 93] },
                 { kind: 'kaoyan', note: '王道考研：迭代查询与递归查询的区别是高频考点' },
               ],
               insight: {
@@ -557,7 +557,7 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    'DNS 有两种查询方式（PPT 第 85 页），二者的区别在于**查询的负担由谁承担**。',
+                    'DNS 有两种查询方式（PPT 第 86 页），二者的区别在于**查询的负担由谁承担**。',
                 },
                 {
                   type: 'table',
@@ -659,9 +659,9 @@ export const ch2S25: Subsection[] = [
                 'DNS 是存储资源记录（RR）的分布式数据库，RR 是四元组 (Name, Value, Type, TTL)；四种基本类型为 A、NS、CNAME、MX。',
               tags: ['DNS', '资源记录', 'RR', 'A', 'NS', 'CNAME', 'MX', 'TTL'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [86, 93] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [87, 94] },
                 { kind: 'external', label: 'RFC 1035: DNS Implementation and Specification', url: 'https://www.rfc-editor.org/rfc/rfc1035' },
-                { kind: 'kaoyan', note: 'PPT 第 93 页把“列举 DNS 资源记录的四种类型并简述含义”列为 10 分考题' },
+                { kind: 'kaoyan', note: 'PPT 第 94 页把“列举 DNS 资源记录的四种类型并简述含义”列为 10 分考题' },
               ],
               insight: {
                 why:
@@ -681,7 +681,7 @@ export const ch2S25: Subsection[] = [
                   '若 Type = CNAME，Value 必须是另一个主机名（规范名）；' +
                   '若 Type = MX，Value 必须是邮件服务器的规范名。',
                 comparison:
-                  '四种基本类型（PPT 第 93 页 10 分考题）：' +
+                  '四种基本类型（PPT 第 94 页 10 分考题）：' +
                   'A 记录把主机名映射到 IP 地址（3 分）；' +
                   'NS 记录把域指向该域中权威 DNS 服务器的主机名（3 分）；' +
                   'CNAME 记录把主机别名指向主机规范名（2 分）；' +
@@ -691,7 +691,7 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    '**DNS 是一个存储资源记录（resource records, RR）的分布式数据库**（PPT 第 86 页）。' +
+                    '**DNS 是一个存储资源记录（resource records, RR）的分布式数据库**（PPT 第 87 页）。' +
                     '资源记录的格式是一个四元组：',
                 },
                 {
@@ -722,7 +722,7 @@ export const ch2S25: Subsection[] = [
                 { type: 'h', text: '四种基本资源记录（PPT 第 86、93 页）' },
                 {
                   type: 'table',
-                  caption: 'DNS 四种基本资源记录类型（PPT 第 86 页 / 第 93 页 10 分考题）',
+                  caption: 'DNS 四种基本资源记录类型（PPT 第 87 页 / 第 94 页 10 分考题）',
                   headers: ['Type', 'Name 的含义', 'Value 的含义', 'PPT 示例'],
                   rows: [
                     ['A', '主机名（hostname）', '该主机名对应的 **IP 地址**', 'Name = www.sina.com；Value = 60.215.128.150'],
@@ -734,7 +734,7 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'callout',
                   tone: 'exam',
-                  title: 'PPT 第 93 页原题（10 分）',
+                  title: 'PPT 第 94 页原题（10 分）',
                   text:
                     '**问题：列举 DNS 资源记录的四种类型，并简述各自类型的含义。（10 分）**' +
                     'DNS 资源记录是一个 4 元组：{Name, Value, Type, TTL}。' +
@@ -804,7 +804,7 @@ export const ch2S25: Subsection[] = [
                 'DNS 报文分为查询与应答两种，格式相同：首部含 16 位标识号与标志位（QR、RD、RA、AA 等），后跟问题、应答、权威与附加四类区段。',
               tags: ['DNS', '报文格式', '标志位', '标识号', 'RD', 'RA', 'AA'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [87, 89] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [88, 90] },
                 { kind: 'external', label: 'RFC 1035: DNS Messages and Resource Records', url: 'https://www.rfc-editor.org/rfc/rfc1035#section-4.1' },
               ],
               insight: {
@@ -837,12 +837,12 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'p',
                   text:
-                    'DNS 协议有**查询（query）与应答（reply）两种消息，两者格式完全相同**（PPT 第 89 页）。' +
+                    'DNS 协议有**查询（query）与应答（reply）两种消息，两者格式完全相同**（PPT 第 90 页）。' +
                     '这种设计让客户端只需实现一套解析逻辑。',
                 },
                 {
                   type: 'table',
-                  caption: 'DNS 消息首部字段（PPT 第 89 页）',
+                  caption: 'DNS 消息首部字段（PPT 第 90 页）',
                   headers: ['字段', '位数', '含义'],
                   rows: [
                     ['identification（标识号）', '**16 位**', '查询的编号；**应答使用相同的编号**，以便客户端把应答与查询配对'],
@@ -863,7 +863,7 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'DNS 查询报文与应答报文的区段组成',
-                  caption: 'PPT 第 87 页：DNS 协议中的查询与应答',
+                  caption: 'PPT 第 88 页：DNS 协议中的查询与应答',
                   ascii:
                     '【查询消息】                          【应答消息】\n┌────────────────────────┐          ┌────────────────────────┐\n│ 报文首部                │          │ 报文首部                │\n│  ID (16 bit)            │          │  ID (16 bit)  ← 相同！ │\n│  Flags: QR RD RA ...    │          │  Flags: QR=1 RD RA AA  │\n├────────────────────────┤          ├────────────────────────┤\n│ Question                │          │ Question              │\n│  Name, Type             │          │  Name, Type           │\n│  (待查询的名字与类型)     │          │  (原样回显)            │\n├────────────────────────┤          ├────────────────────────┤\n│ (无)                    │          │ Answer                │\n│                        │          │  ← 查询的记录           │\n│                        │          ├────────────────────────┤\n│                        │          │ Authority             │\n│                        │          │  ← 权威服务器的记录      │\n│                        │          ├────────────────────────┤\n│                        │          │ Additional            │\n│                        │          │  ← 可能有用的补充信息    │\n└────────────────────────┘          └────────────────────────┘',
                 },
@@ -935,8 +935,8 @@ export const ch2S25: Subsection[] = [
                 '注册公司域名需四步：向 ISP 申请 IP 地址段、配置基本/辅助两台权威 DNS 服务器、向注册机构提供权威 DNS 名字与 IP、由注册机构在 TLD 写入 NS 与 A 记录。',
               tags: ['DNS', '域名注册', '权威服务器', 'NS记录', 'A记录'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [94, 95] },
-                { kind: 'kaoyan', note: 'PPT 第 94 页把“注册公司域名需要做哪些配置”列为 10 分考题' },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [95, 96] },
+                { kind: 'kaoyan', note: 'PPT 第 95 页把“注册公司域名需要做哪些配置”列为 10 分考题' },
               ],
               insight: {
                 why:
@@ -944,7 +944,7 @@ export const ch2S25: Subsection[] = [
                   '资源记录、权威与转介的区别串成了一条完整的实践链条。' +
                   '理解了它，就理解了 DNS 是如何“长出”一个新域的。',
                 coreIdea:
-                  '要让互联网上的用户访问你的 Web 服务器，你必须完成四件事（PPT 第 94 页的 10 分题）：' +
+                  '要让互联网上的用户访问你的 Web 服务器，你必须完成四件事（PPT 第 95 页的 10 分题）：' +
                   '① 分配网络标识：与本地 ISP 签约，由 ISP 分配一个 IP 地址范围，' +
                   '你在其中为 Web 服务器与权威 DNS 服务器分配 IP；' +
                   '② 配置两台 DNS 服务器：基本（primary）与辅助（secondary）权威 DNS 服务器，' +
@@ -971,7 +971,7 @@ export const ch2S25: Subsection[] = [
                   text:
                     '假设你创建了一个小型公司网络，包含一台对外提供产品与服务的公共 Web 服务器，' +
                     '希望互联网用户能从任何地点访问你的站点。' +
-                    '**需要做哪些计算机网络方面的配置工作？**（PPT 第 94 页，10 分题）',
+                    '**需要做哪些计算机网络方面的配置工作？**（PPT 第 95 页，10 分题）',
                 },
                 {
                   type: 'list',
@@ -999,7 +999,7 @@ export const ch2S25: Subsection[] = [
                     '缺 NS，解析器不知道该问谁；缺 A，它只知道名字还要再查一次。' +
                     '**NS 与 A 必须成对**，这是本步骤的得分点。',
                 },
-                { type: 'h', text: '实例：Network Utopia（PPT 第 95 页）' },
+                { type: 'h', text: '实例：Network Utopia（PPT 第 96 页）' },
                 {
                   type: 'p',
                   text:
@@ -1021,7 +1021,7 @@ export const ch2S25: Subsection[] = [
                 {
                   type: 'figure',
                   alt: 'Network Utopia 的 DNS 注册流程',
-                  caption: 'PPT 第 95 页：Inserting records into DNS',
+                  caption: 'PPT 第 96 页：Inserting records into DNS',
                   ascii:
                     '   公司自己的权威服务器                  .com 顶级域服务器\n   ┌──────────────────────────┐        ┌──────────────────────────┐\n   │ www.networkutopia.com     │        │ (networkutopia.com,      │\n   │   A → 212.212.212.2       │        │   dns1.networkutopia.com,│\n   │                          │        │   NS)                    │\n   │ networkutopia.com        │        │                          │\n   │   MX → mail.networkutopia │        │ (dns1.networkutopia.com, │\n   │   mail.… A → 212.212.212.3│        │   212.212.212.1, A)      │\n   └──────────────────────────┘        └──────────────────────────┘\n            ↑ 第③步：把名字和 IP 提供给注册商\n                       ↓ 第④步：注册商写入 .com 的 NS + A 记录',
                 },
@@ -1079,7 +1079,7 @@ export const ch2S25: Subsection[] = [
                 'DNS 面临 DDoS 轰炸（根服务器效果有限，顶级域服务器更危险）、流量过滤绕过、重定向与中间人、DNS 投毒，以及利用 DNS 放大反射发动 DDoS。',
               tags: ['DNS', 'DDoS', 'DNS投毒', '反射放大', '中间人'],
               sources: [
-                { kind: 'ppt', ppt: 'Chapter2', slides: [96] },
+                { kind: 'ppt', ppt: 'Chapter2(2)', slides: [97] },
                 { kind: 'external', label: 'RFC 5452: Caching DNS Security', url: 'https://www.rfc-editor.org/rfc/rfc5452' },
                 { kind: 'supplement', note: '补充：DNSSEC、DoH/DoT 等现代防护手段' },
               ],
@@ -1091,7 +1091,7 @@ export const ch2S25: Subsection[] = [
                   '既可实施中间人窃听，也可用于钓鱼与 DDoS 放大。' +
                   '因此 DNS 是**单点故障风险最高**的基础服务之一。',
                 coreIdea:
-                  'PPT 第 96 页把 DNS 攻击分为四类：' +
+                  'PPT 第 97 页把 DNS 攻击分为四类：' +
                   '① DDoS 攻击：轰炸根服务器（迄今未成功，因为根服务器有任播冗余且本地缓存扛住了大部分流量）；' +
                   '流量过滤是常用绕过手段——本地 DNS 服务器缓存了顶级域服务器的 IP，' +
                   '于是攻击流量可以绕过根服务器，直接轰炸顶级域服务器，潜在危险更大；' +
@@ -1115,7 +1115,7 @@ export const ch2S25: Subsection[] = [
                   type: 'p',
                   text:
                     'DNS 是全网基础设施，其安全问题被放大：一旦名字解析被劫持或瘫痪，影响面覆盖整个互联网。' +
-                    'PPT 第 96 页总结了四类攻击。',
+                    'PPT 第 97 页总结了四类攻击。',
                 },
                 { type: 'h', text: '一、DDoS 攻击' },
                 {

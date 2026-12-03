@@ -89,9 +89,9 @@ export default function BackupPage() {
           { label: '学习进度', value: counts?.progress ?? 0, hint: '知识点已读标记' },
         ].map((s) => (
           <div key={s.label} className="card p-4">
-            <div className="text-[11px] muted">{s.label}</div>
+            <div className="text-xs muted">{s.label}</div>
             <div className="text-xl font-bold tabular-nums">{s.value}</div>
-            <div className="text-[10px] muted">{s.hint}</div>
+            <div className="text-xs muted">{s.hint}</div>
           </div>
         ))}
       </div>
@@ -101,7 +101,7 @@ export default function BackupPage() {
         <p className="text-sm muted mb-3">
           导出为标准 JSON，包含全部学习记录与版本信息，可用于跨设备迁移或长期存档。
         </p>
-        <button onClick={doExport} className="btn-primary">⬇ 导出 JSON 备份</button>
+        <button onClick={doExport} className="btn-primary">导出 JSON 备份</button>
       </section>
 
       <section className="card p-5 sm:p-6">
@@ -124,7 +124,7 @@ export default function BackupPage() {
                 style={mode !== o.v ? { borderColor: 'var(--border)' } : undefined}
               >
                 <div className="text-sm font-medium">{o.label}</div>
-                <div className="text-[11px] muted mt-0.5">{o.desc}</div>
+                <div className="text-xs muted mt-0.5">{o.desc}</div>
               </button>
             ))}
           </div>
@@ -148,7 +148,7 @@ export default function BackupPage() {
           className="rounded-lg px-4 py-3 text-sm"
           style={{
             background: msg.kind === 'ok' ? 'rgba(16,185,129,0.09)' : 'rgba(244,63,94,0.08)',
-            color: msg.kind === 'ok' ? '#059669' : '#e11d48',
+            color: msg.kind === 'ok' ? 'var(--success)' : 'var(--error)',
           }}
         >
           {msg.kind === 'ok' ? '✓ ' : '✕ '}
@@ -188,7 +188,7 @@ export default function BackupPage() {
             </>
           )}
         </dl>
-        <p className="text-[11px] muted mt-3 leading-relaxed">
+        <p className="text-xs muted mt-3 leading-relaxed">
           说明：新增 PPT 后内容 ID 保持稳定，历史记录不会失效。若某个知识点被删除，对应的收藏/错题条目会被保留
           （不会丢失学习数据），仅在上面的完整性统计中提示。
         </p>

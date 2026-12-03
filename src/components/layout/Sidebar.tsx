@@ -1,190 +1,76 @@
-import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { sidebarGlass, useHyalite } from '../glass/useHyalite'
+import { useTreePill } from './useTreePill'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { chapters, knowledgeById } from '../../content/registry'
 import { db } from '../../db/studyDB'
-import { chapters } from '../../content/registry'
 import { useSidebar } from '../../hooks/useSidebar'
+import { useReadIds, useResumePoint } from '../../hooks/useStudyNavigation'
 
-function ChapterTree({ onNavigate }: { onNavigate?: () => void }) {
-  const location = useLocation()
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => Object.fromEntries(
-    chapters.flatMap((chapter) => [chapter.id, ...chapter.sections.map((section) => section.id)]).map((id) => [id, true]),
-  ))
-  const readIds =
-    useLiveQuery(async () => new Set((await db.progress.toArray()).filter((p) => p.read).map((p) => p.knowledgeId)), []) ??
-    new Set<string>()
-
-  const activeChapter = location.pathname.match(/^\/chapter\/(ch\d)/)?.[1]
-  const activeKnowledge = location.pathname.match(/\/(k\d+\.\d+\.\d+)$/)?.[1]
-  const activeSection = activeKnowledge
-    ? chapters.flatMap((chapter) => chapter.sections).find((section) => section.subsections.some((sub) => sub.knowledge.some((point) => point.id === activeKnowledge)))?.id
-    : undefined
-
-  useEffect(() => {
-    if (activeChapter) setCollapsed((c) => ({ ...c, [activeChapter]: false, ...(activeSection ? { [activeSection]: false } : {}) }))
-  }, [activeChapter, activeSection])
-
-  const toggle = (id: string) => setCollapsed((c) => ({ ...c, [id]: !c[id] }))
-
-  return (
-    <nav className="space-y-1">
-      {chapters.map((ch) => {
-        const isOpen = !collapsed[ch.id]
-        const chTotal = ch.sections.reduce(
-          (n, s) => n + s.subsections.reduce((m, sub) => m + sub.knowledge.length, 0), 0)
-        const chRead = ch.sections.reduce(
-          (n, s) => n + s.subsections.reduce((m, sub) => m + sub.knowledge.filter((k) => readIds.has(k.id)).length, 0), 0)
-        return (
-          <div key={ch.id}>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => toggle(ch.id)}
-                className="flex-1 flex items-center gap-2 px-2 py-2 rounded-lg text-sm font-semibold hover:bg-[var(--surface-2)] transition text-left"
-              >
-                <span className={`transition-transform text-muted text-xs ${isOpen ? 'rotate-90' : ''}`}>▶</span>
-                <span className="truncate">{ch.title}</span>
-              </button>
-              <span className="text-[10px] muted tabular-nums pr-1">{chRead}/{chTotal}</span>
-            </div>
-            {isOpen && (
-              <div className="ml-3 pl-3 border-l" style={{ borderColor: 'var(--border)' }}>
-                {ch.sections.map((sec) => {
-                  const secOpen = !collapsed[sec.id]
-                  return (
-                    <div key={sec.id} className="mt-0.5">
-                      <button
-                        onClick={() => toggle(sec.id)}
-                        className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-md text-[13px] font-medium muted hover:text-brand transition text-left"
-                      >
-                        <span className={`transition-transform text-[10px] ${secOpen ? 'rotate-90' : ''}`}>▶</span>
-                        <span className="truncate">{sec.title}</span>
-                      </button>
-                      {secOpen && (
-                        <div className="ml-3">
-                          {sec.subsections.map((sub) => (
-                            <div key={sub.id} className="my-1">
-                              <div className="px-2 py-0.5 text-[11px] muted/80 font-medium truncate">{sub.title}</div>
-                              {sub.knowledge.map((k) => {
-                                const isRead = readIds.has(k.id)
-                                return (
-                                  <NavLink
-                                    key={k.id}
-                                    to={`/chapter/${ch.id}/${k.id}`}
-                                    onClick={onNavigate}
-                                    className={({ isActive }) =>
-                                      `flex items-start gap-1.5 px-2 py-1 rounded-md text-[13px] transition ${
-                                        isActive
-                        ? 'bg-[var(--surface-2)] text-brand font-semibold border-l-2 border-brand'
-                                          : 'hover:bg-[var(--surface-2)]'
-                                      }`
-                                    }
-                                  >
-                                    <span
-                                      className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 ${
-                                        isRead ? 'bg-emerald-500' : 'bg-transparent border'
-                                      }`}
-                                      style={isRead ? undefined : { borderColor: 'var(--border)' }}
-                                    />
-                                    <span className="leading-snug">{k.title}</span>
-                                  </NavLink>
-                                )
-                              })}
-                            </div>
-                          ))}
-                          <NavLink
-                            to={`/chapter/${ch.id}/summary`}
-                            onClick={onNavigate}
-                            className={({ isActive }) =>
-                              `block px-2 py-1 rounded-md text-[13px] transition ${
-                                isActive ? 'bg-[var(--surface-2)] text-brand font-medium' : 'hover:bg-[var(--surface-2)]'
-                              }`
-                            }
-                          >
-                            章节总结
-                          </NavLink>
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </div>
-        )
-      })}
-    </nav>
-  )
+export function ReadCheck() {
+  return <svg className="read-check" aria-label="已学" role="img" width="16" height="16" viewBox="0 0 16 16"><path d="m2 8 4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
+}
+function Chevron({ expanded }: { expanded: boolean }) {
+  return <svg className={expanded ? 'chevron expanded' : 'chevron'} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4" stroke="currentColor" fill="none" strokeWidth="1.5"/></svg>
 }
 
 export default function Sidebar() {
   const { open, setOpen } = useSidebar()
-  const stats = useLiveQuery(async () => {
-    const [mistakes, favorites] = await Promise.all([db.mistakes.count(), db.favorites.count()])
-    return { mistakes, favorites }
-  }, [])
-
-  const groups = [
-    { label: '学习', links: [{ to: '/', label: '课程首页', code: '01' }] },
-    { label: '练习', links: [
-      { to: '/questions', label: '题库练习', code: '02' },
-      { to: '/favorites', label: '收藏题本', code: '03', badge: stats?.favorites },
-      { to: '/mistakes', label: '错题本', code: '04', badge: stats?.mistakes },
-      { to: '/compare', label: '知识对比', code: '05' },
-    ] },
-    { label: '记录', links: [
-      { to: '/progress', label: '学习进度', code: '06' },
-      { to: '/backup', label: '数据备份', code: '07' },
-    ] },
-  ]
-
-  const content = (
-    <>
-      <div className="sidebar-brand"><span className="sidebar-mark">N</span><span><b>网络学习</b><small>自顶向下 · 交互课程</small></span></div>
-      <div className="space-y-3 mb-4">
-        {groups.map((group) => <div key={group.label}>
-          <div className="sidebar-group-label">{group.label}</div>
-          <div className="space-y-0.5">{group.links.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === '/'} onClick={() => setOpen(false)} className={({ isActive }) => `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`}>
-              <span className="sidebar-link-code">{l.code}</span><span className="flex-1">{l.label}</span>
-              {l.badge ? <span className="chip text-[10px] py-0 px-1.5">{l.badge}</span> : null}
-            </NavLink>
-          ))}</div>
+  const { pathname } = useLocation()
+  const [, , routeChapter, pointId] = pathname.split('/')
+  const routeSection = knowledgeById.get(pointId)?.sectionId
+  const [chapter, setChapter] = useState(routeChapter)
+  const [section, setSection] = useState(routeSection)
+  const tree = useRef<HTMLElement>(null)
+  const aside = useRef<HTMLElement>(null)
+  useHyalite(aside, sidebarGlass)
+  const pill = useTreePill(tree, pathname, chapter, section, open)
+  const resume = useResumePoint()
+  const read = useReadIds()
+  const counts = useLiveQuery(() => Promise.all([db.mistakes.count(), db.favorites.count()]), [], [0, 0])
+  useLayoutEffect(() => {
+    setChapter(routeChapter)
+    setSection(routeSection)
+  }, [pathname, routeChapter, routeSection])
+  useLayoutEffect(() => {
+    tree.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: 'center' })
+  }, [chapter, section, pathname, open])
+  useEffect(() => {
+    if (!open) return
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', close)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', close); document.body.style.overflow = previous }
+  }, [open, setOpen])
+  const progress = (points: { id: string }[]) => `${points.filter(p => read.has(p.id)).length}/${points.length}`
+  const close = () => setOpen(false)
+  return <>
+    {open && <button className="drawer-shade" aria-label="关闭目录" onClick={close}/>}
+    <aside ref={aside} className={'glass course-sidebar no-print' + (open ? ' drawer-open' : '')}>
+      <header className="side-head">
+        <div className="flex justify-between items-center"><Link to="/" className="brand-name" onClick={close}>计算机网络</Link>
+          <button className="lg:hidden btn-ghost" onClick={close} aria-label="关闭目录">×</button></div>
+        <Link className="resume-link" to={resume.path} onClick={close}><small>{resume.label}</small><strong>{resume.point.id.slice(1)} {resume.point.title}</strong></Link>
+      </header>
+      <nav className="course-tree" aria-label="课程目录" ref={tree}>
+        <div className="tree-pill" ref={pill} aria-hidden="true" />
+        {chapters.map(ch => <div key={ch.id}>
+          <button className="tree-row chapter-row" aria-current={pathname === `/chapter/${ch.id}` ? 'page' : undefined} aria-expanded={chapter === ch.id} onClick={() => { setChapter(chapter === ch.id ? '' : ch.id); setSection(undefined) }}>
+            <Chevron expanded={chapter === ch.id}/>{ch.title}<small>{progress(ch.sections.flatMap(s => s.subsections.flatMap(sub => sub.knowledge)))}</small>
+          </button>
+          {chapter === ch.id && <>{ch.sections.map(s => {
+            const points = s.subsections.flatMap(sub => sub.knowledge)
+            return <div key={s.id}><button className="tree-row section-row" aria-expanded={section === s.id} onClick={() => setSection(section === s.id ? undefined : s.id)}>
+              <Chevron expanded={section === s.id}/>{s.title}<small>{progress(points)}</small></button>
+              {section === s.id && points.map(k => <NavLink key={k.id} className="tree-row point-row" to={`/chapter/${ch.id}/${k.id}`} onClick={close}>
+                <span className="point-number">{k.id.slice(1)}</span><span>{k.title}</span>{read.has(k.id) && <ReadCheck/>}</NavLink>)}</div>
+          })}<NavLink className="tree-row section-row" to={`/chapter/${ch.id}/summary`} onClick={close}>本章总结</NavLink></>}
         </div>)}
-      </div>
-
-      <div className="border-t pt-3" style={{ borderColor: 'var(--border)' }}>
-        <div className="px-2 pb-1.5 text-[11px] font-semibold muted uppercase tracking-wider flex items-center justify-between"><span>课程目录</span><span className="font-normal">3 章 · 21 节</span></div>
-        <ChapterTree onNavigate={() => setOpen(false)} />
-      </div>
-    </>
-  )
-
-  return (
-    <>
-      {/* 桌面端固定侧栏 */}
-      <aside
-        className="no-print hidden lg:block w-[264px] shrink-0 h-screen sticky top-0 overflow-y-auto border-r px-3 py-4"
-        style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-      >
-        {content}
-      </aside>
-
-      {/* 移动端抽屉 */}
-      {open && (
-        <div className="no-print lg:hidden fixed inset-0 z-50 flex">
-          <div className="absolute inset-0 bg-black/45" onClick={() => setOpen(false)} />
-          <aside
-            className="relative w-[80%] max-w-[300px] h-full overflow-y-auto border-r px-3 py-4 shadow-2xl"
-            style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
-          >
-            <div className="flex items-center justify-between mb-3">
-              <span className="font-semibold text-sm">课程目录</span>
-              <button onClick={() => setOpen(false)} className="btn-ghost !px-2 !py-1 text-sm">✕</button>
-            </div>
-            {content}
-          </aside>
-        </div>
-      )}
-    </>
-  )
+      </nav>
+      <nav className="side-tools" aria-label="学习工具">{[['questions','题库'],['mistakes',`错题 ${counts[0]}`],['favorites',`收藏 ${counts[1]}`],['compare','对比'],['progress','进度'],['backup','备份']].map(([url,label]) =>
+        <NavLink key={url} to={'/'+url} onClick={close}>{label}</NavLink>)}</nav>
+    </aside>
+  </>
 }

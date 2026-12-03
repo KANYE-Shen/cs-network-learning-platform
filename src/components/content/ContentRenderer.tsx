@@ -89,11 +89,11 @@ export function Inline({ text }: { text: string }) {
 }
 
 const TONE_STYLE: Record<string, { bg: string; border: string; label: string }> = {
-  note: { bg: 'rgba(50,85,219,0.07)', border: 'var(--brand)', label: '说明' },
-  why: { bg: 'rgba(22,160,120,0.09)', border: '#16a078', label: '为什么' },
-  warning: { bg: 'rgba(220,120,40,0.10)', border: '#dc7828', label: '易错' },
-  exam: { bg: 'rgba(200,60,120,0.09)', border: '#c83c78', label: '考点' },
-  tip: { bg: 'rgba(140,90,200,0.09)', border: '#8c5ac8', label: '记忆' },
+  note: { bg: 'var(--surface-2)', border: 'var(--brand)', label: '说明' },
+  why: { bg: 'var(--surface-2)', border: 'var(--brand)', label: '为什么' },
+  warning: { bg: 'var(--surface-2)', border: 'var(--hint)', label: '易错' },
+  exam: { bg: 'var(--surface-2)', border: 'var(--brand)', label: '考点' },
+  tip: { bg: 'var(--surface-2)', border: 'var(--brand)', label: '记忆' },
 }
 
 export const ContentRenderer = memo(function ContentRenderer({
@@ -156,8 +156,8 @@ export const ContentRenderer = memo(function ContentRenderer({
               >
                 <div className="font-semibold text-sm mb-1 flex items-center gap-2">
                   <span
-                    className="text-[11px] px-1.5 py-0.5 rounded"
-                    style={{ background: st.border, color: '#fff' }}
+                    className="text-xs px-1.5 py-0.5 rounded"
+                    style={{ color: st.border }}
                   >
                     {st.label}
                   </span>
@@ -230,9 +230,9 @@ export const ContentRenderer = memo(function ContentRenderer({
                 {b.answer && (
                   <div
                     className="mt-3 rounded-lg px-3 py-2 text-sm"
-                    style={{ background: 'rgba(22,160,120,0.09)' }}
+                    style={{ background: 'var(--surface-2)' }}
                   >
-                    <span className="font-semibold text-[#16a078]">答案：</span>
+                    <span className="font-semibold text-brand">答案：</span>
                     <Inline text={b.answer} />
                   </div>
                 )}
@@ -340,7 +340,7 @@ export const ContentRenderer = memo(function ContentRenderer({
                 onClick={() => onNavigate?.(b.demoId)}
                 className="my-2 inline-flex items-center gap-1.5 chip hover:text-brand"
               >
-                <span className="text-brand">▶</span>
+                <span className="text-brand">→</span>
                 {b.label ?? demoRegistry?.get(b.demoId)?.title ?? '打开交互演示'}
               </button>
             )

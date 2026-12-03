@@ -5,7 +5,7 @@ import { db } from '../db/studyDB'
 import { chapters, knowledgeById, questionById } from '../content/registry'
 import type { Question } from '../types/content'
 import { ContentRenderer } from '../components/content/ContentRenderer'
-import { DIFFICULTY_LABEL, DIFFICULTY_STYLE, QUESTION_TYPE_LABEL, SOURCE_LABEL } from '../components/questions/labels'
+import { DIFFICULTY_LABEL, QUESTION_TYPE_LABEL, SOURCE_LABEL } from '../components/questions/labels'
 
 type Mode = 'practice' | 'answer'
 type Order = 'chapter' | 'random'
@@ -94,7 +94,6 @@ export default function FavoritesPage() {
 
       {items.length === 0 ? (
         <div className="card p-10 text-center">
-          <div className="text-3xl mb-2">⭐</div>
           <p className="text-sm muted">还没有收藏任何题目。在题库中点击题目右上角的 ☆ 即可收藏。</p>
           <Link to="/questions" className="btn-primary mt-4 inline-flex">去题库</Link>
         </div>
@@ -153,8 +152,8 @@ export default function FavoritesPage() {
             </label>
 
             <div className="ml-auto flex items-center gap-2">
-              <button onClick={printPage} className="btn-outline !py-1 text-xs">🖨 打印</button>
-              <button onClick={exportHtml} className="btn-primary !py-1 text-xs">⬇ 导出 HTML</button>
+              <button onClick={printPage} className="btn-outline !py-1 text-xs">打印</button>
+              <button onClick={exportHtml} className="btn-primary !py-1 text-xs">导出 HTML</button>
             </div>
           </div>
 
@@ -169,7 +168,7 @@ export default function FavoritesPage() {
                     <div className="flex flex-wrap items-center gap-1.5 mb-2">
                       <span className="chip">第 {idx + 1} 题</span>
                       <span className="chip">{QUESTION_TYPE_LABEL[q.type]}</span>
-                      <span className={`chip ${DIFFICULTY_STYLE[q.difficulty]}`}>{DIFFICULTY_LABEL[q.difficulty]}</span>
+                      <span className="chip">{DIFFICULTY_LABEL[q.difficulty]}</span>
                       <span className="chip">{SOURCE_LABEL[q.source]}</span>
                       {q.tags.map((t) => <span key={t} className="chip">{t}</span>)}
                     </div>
@@ -237,7 +236,7 @@ export default function FavoritesPage() {
                           {checked[q.id] ? '隐藏答案' : '显示答案'}
                         </button>
                         {checked[q.id] && (q.type === 'single' || q.type === 'multiple' || q.type === 'judge') && (
-                          <span className="text-xs" style={{ color: isCorrect(q.id) ? '#059669' : '#e11d48' }}>
+                          <span className="text-xs" style={{ color: isCorrect(q.id) ? 'var(--success)' : 'var(--error)' }}>
                             {isCorrect(q.id) ? '✓ 你的答案正确' : '✕ 你的答案不正确'}
                           </span>
                         )}
@@ -252,7 +251,7 @@ export default function FavoritesPage() {
                     )}
 
                     {kInfo && (
-                      <div className="mt-2 text-[11px] muted no-print">
+                      <div className="mt-2 text-xs muted no-print">
                         知识点：
                         <Link to={`/chapter/${kInfo.chapterId}/${kInfo.id}`} className="text-brand hover:underline">
                           {kInfo.title}

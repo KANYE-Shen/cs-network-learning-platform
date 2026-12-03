@@ -203,7 +203,7 @@ export const ch3Summary: ChapterSummary = {
           '客户端状态依次为 CLOSED、SYN SENT、ESTAB、FIN_WAIT_1、FIN_WAIT_2、TIME_WAIT、CLOSED，对应口诀“关、发、建、等1、等2、时待、关”。',
           '拥塞控制口诀：“慢启动翻倍，避免加一；超时归一，三重复加三”。',
           '① 先默画 rdt 演进图（每一步的新机制与缺陷）。',
-          '② 用 PPT 第 57 页 telnet 例子亲手算一遍 Seq 与 ACK。',
+          '② 用 PPT 第 58 页 telnet 例子亲手算一遍 Seq 与 ACK。',
           '③ 用 100 ms、10 ms、120 ms 算一遍 RTT 三项公式。',
           '④ 画一张 GBN vs SR 对比表。',
           '⑤ 从 CLOSED 回到 CLOSED，完整走一遍连接生命周期（握手、传数据、挥手）。',
